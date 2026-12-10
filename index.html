@@ -23,7 +23,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23111b18%22%2F%3E%3Cpath%20d%3D%22M32%208%2056%2032%2032%2056%208%2032Z%22%20fill%3D%22none%22%20stroke%3D%22%23edc27b%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22m22%2032%207%207%2014-15%22%20fill%3D%22none%22%20stroke%3D%22%23edc27b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <meta name="theme-color" content="#080c17">
 <title>Silicon Oath | The machine is the missing witness</title>
-<link rel="stylesheet" href="./style.css?v=rail-explorer">
+<link rel="stylesheet" href="./style.css?v=signature-exhibit">
+<script defer src="./signature-exhibit.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +35,7 @@
 <p class="system-eyebrow"><span></span> SILICON OATH / OFFLINE EVIDENCE INFRASTRUCTURE</p>
 <h1 id="title">An evidence layer for <em>physical devices.</em></h1>
 <p>An ordinary Android handset inspects compatible equipment offline and signs the findings. Independent teams can verify the same record and use it to make their own decisions about financing, claims, repair or resale.</p>
-<div class="system-actions"><a class="action" href="#case">Open the field docket <span aria-hidden="true">↓</span></a><a href="#roadmap">Read the architecture notes</a></div>
+<div class="system-actions"><a class="action" href="#case">Open the field docket <span aria-hidden="true">↓</span></a><a href="#verify">Try the signature check</a></div>
 </div>
 <figure class="system-plate">
 <figcaption><span>FIG. 01 / EVIDENCE ARCHITECTURE</span><span>THIKA · KE</span></figcaption>
@@ -67,6 +68,24 @@
       <details name="desk"><summary><span>03</span> Claims desk</summary><p>Ask for the display assessment before deciding whether to repair or replace. The docket can support the decision; it doesn’t approve the claim.</p></details>
     </div>
   </div>
+</section>
+<section class="seal-exhibit" id="verify" aria-labelledby="verify-title">
+ <div class="wrap seal-layout">
+  <div class="seal-intro">
+   <p class="seal-kicker">FIELD EXHIBIT / RECORD INTEGRITY</p>
+   <h2 id="verify-title">Change one finding.<br>Break the seal.</h2>
+   <p>Anyone can edit text in a screenshot. Here, your browser checks a real digital signature against the exact bytes of a sample inspection record. Try changing the display finding and watch what happens.</p>
+   <p class="seal-limit">A valid signature means the record matches what was signed. It cannot prove that the observation was correct, current, or tied to the handset in front of you.</p>
+  </div>
+  <div class="seal-console">
+   <div class="seal-top"><span>SAMPLE INSPECTION RECORD</span><span>PUBLIC DEMO KEY</span></div>
+   <dl><div><dt>Response</dt><dd>Handset rang</dd></div><div><dt>Display</dt><dd id="sample-display">Remained dark</dd></div><div><dt>Cause</dt><dd>Not established</dd></div></dl>
+   <div class="seal-result" id="sample-result" data-state="idle" role="status">Checking the original sample…</div>
+   <div class="seal-buttons"><button id="sample-edit" type="button" disabled>Alter the display finding</button><button id="sample-reset" type="button" disabled>Restore the original</button></div>
+   <p class="seal-foot">Verification runs in this browser. No data is submitted. This sample uses a separate demonstration key and does not test the production signing system.</p>
+   <noscript><p>The interactive signature check requires JavaScript.</p></noscript>
+  </div>
+ </div>
 </section>
 <section class="architecture" id="roadmap"><div class="wrap architecture-grid">
   <div><p class="tag"><span>02 / THE INFRASTRUCTURE</span></p><h2>One inspection.<br>Five rails.</h2><p>The signed inspection record is the starting point. The five rails are how we intend to make those findings usable across finance, insurance, repair and resale.</p><p class="scope">Android is the instrument, not the limit. Compatible TVs, Raspberry Pis and other equipment can be assessed where they expose an authorized diagnostic interface.</p></div>
