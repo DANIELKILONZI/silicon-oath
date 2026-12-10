@@ -68,3 +68,20 @@ body{background:#080c17}.mast,.footer{color:#eef3ff}.mast{border-color:#3b4d74}.
 .seal-buttons button+button{color:#dce8ff;background:#182840}.seal-buttons button:not(:disabled):hover{filter:brightness(1.14)}.seal-buttons button:focus-visible{outline:2px solid #baffef;outline-offset:3px}.seal-buttons button:disabled{cursor:default;opacity:.53}
 .seal-foot{font-size:.72rem;color:#aebfdc;margin:.8rem 0 0}
 @media(max-width:760px){.seal-layout{grid-template-columns:1fr}}
+
+/* Covenant: an engraved field charter, distinct from the blue system diagram. */
+.covenant-charter{background:#181821;color:#f6e9d7;color-scheme:dark;--charter-copper:#efbb88;--charter-muted:#d7c8b9;--charter-rule:#675047;--charter-faint:#30282b;border-block:1px solid var(--charter-rule)}
+.covenant-charter .covenant{padding:clamp(2.1rem,6.5vw,5.6rem) 0}
+.charter-mast{border:1px solid var(--charter-rule);background:radial-gradient(ellipse at 83% 58%,#3a2b2e,#201c25 66%);box-shadow:7px 7px 0 #101017}
+.charter-file{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.32rem 1rem;border-bottom:1px solid var(--charter-rule);padding:.68rem clamp(.8rem,3.2vw,2.1rem);color:var(--charter-copper);font:800 .65rem/1.45 var(--mono);letter-spacing:.13em}
+.charter-cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(8rem,24%);gap:1rem clamp(1rem,5vw,4.7rem);align-items:center;padding:clamp(1rem,4.2vw,3.5rem)}
+.charter-eyebrow,.charter-index>p,.charter-seal span{font:800 .68rem/1.45 var(--mono);letter-spacing:.14em;color:var(--charter-copper)}
+.charter-eyebrow{margin:0 0 .65rem}.charter-cover h2{font-size:clamp(3rem,7.5vw,7.5rem);line-height:.93;overflow-wrap:anywhere}.charter-motto{color:var(--charter-copper);font:italic clamp(1.22rem,2.65vw,2.15rem)/1.15 var(--serif);margin:.65rem 0}.charter-intro{margin:.85rem 0 0;color:var(--charter-muted);max-width:49ch}
+.charter-seal{display:grid;gap:.22rem;justify-items:center;align-content:center;color:var(--charter-copper)}.charter-seal svg{width:min(100%,14rem);height:auto;display:block}.charter-seal span{text-align:center;font-size:.58rem}
+.charter-body{display:grid;grid-template-columns:minmax(9rem,.7fr) minmax(0,2fr);gap:clamp(1.2rem,5vw,4.6rem);align-items:start;margin:clamp(1.4rem,4vw,3.1rem) 0}
+.charter-index{position:sticky;top:1rem;align-self:start;border-top:1px solid var(--charter-rule)}.charter-index>p{margin:.72rem 0}.charter-index ol{list-style:none;margin:0;padding:0}.charter-index a{display:grid;grid-template-columns:1.9rem 1fr;gap:.34rem;text-decoration:none;font-size:.82rem;color:var(--charter-muted);padding:.46rem .1rem;border-bottom:1px solid var(--charter-faint)}.charter-index a:hover{text-decoration:underline;color:var(--charter-copper)}.charter-index a span{color:var(--charter-copper);font:800 .68rem/1.8 var(--mono)}
+.covenant-charter .articles{display:block}.covenant-charter .articles li{grid-template-columns:clamp(2.65rem,7vw,5rem) minmax(0,1fr);gap:clamp(.55rem,2.5vw,1.6rem);padding:clamp(1rem,2.4vw,1.72rem) .4rem;border-color:var(--charter-rule);scroll-margin-top:1rem}
+.covenant-charter .articles li:target{background:#382a30;box-shadow:inset 3px 0 var(--charter-copper)}
+.covenant-charter .article-no{font:400 clamp(1.65rem,3.4vw,3.15rem)/1 var(--serif);color:var(--charter-copper)}.covenant-charter .latin{color:var(--charter-copper);margin:0 0 .34rem}.covenant-charter .articles h3{font-size:clamp(1.43rem,3.3vw,2.85rem);margin:0 0 .44rem}.covenant-charter .articles .practice{color:var(--charter-muted)}
+.covenant-charter .covenant-end{color:#201820;background:#e8b083;border-color:#fff2df;padding:clamp(1rem,3.3vw,2.45rem);margin:0}.covenant-charter .covenant-end>p{font-size:clamp(1.75rem,4.4vw,3.85rem);letter-spacing:-.035em}
+@media(max-width:680px){.charter-body,.charter-cover{grid-template-columns:minmax(0,1fr)}.charter-index{position:static}.charter-index ol{display:grid;grid-template-columns:1fr 1fr;gap:0 .55rem}.charter-index a{grid-template-columns:1.55rem 1fr;font-size:.74rem}.charter-seal{justify-items:start}.charter-seal svg{width:5rem}.charter-seal span{display:none}}
