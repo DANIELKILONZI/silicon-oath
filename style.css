@@ -214,3 +214,12 @@ body{background:var(--instrument)}
 #door-finance:checked~.doorway-choices [for="door-finance"]{background:#492f28;color:#fff0db;border-color:#492f28}#door-finance:focus-visible~.doorway-choices [for="door-finance"]{outline:2px solid #211512;outline-offset:2px}#door-finance:checked~.doorway-answers #door-answer-finance{display:block}
 #door-claims:checked~.doorway-choices [for="door-claims"]{background:#492f28;color:#fff0db;border-color:#492f28}#door-claims:focus-visible~.doorway-choices [for="door-claims"]{outline:2px solid #211512;outline-offset:2px}#door-claims:checked~.doorway-answers #door-answer-claims{display:block}
 @media(max-width:475px){.handoff-live{padding:.63rem .66rem}.doorway-choices label{font-size:.65rem;min-height:2.7rem}.doorway-answers{min-height:4.85rem}}
+
+/* The approved Covenant seal is a frontispiece, not a substitute for the text. */
+.binding-frontispiece{display:grid;grid-template-columns:minmax(0,1fr) clamp(9rem,29%,14rem);gap:clamp(.75rem,4vw,2.6rem);align-items:center;margin:clamp(1.25rem,4vw,2.6rem) auto .9rem;max-width:48rem;text-align:left}
+.binding-frontispiece .binding-pretitle{margin:0 0 .65rem}
+.binding-frontispiece .binding-motto{margin:.75rem 0 0}
+.binding-wax-emblem{margin:0;padding:clamp(.34rem,1vw,.65rem);border:1px solid #7c5448;border-radius:49% 49% .2rem .2rem;background:#171416;box-shadow:0 16px 30px #120a0d6e;min-width:0;text-align:center}
+.binding-wax-emblem img{display:block;width:100%;height:auto;border-radius:48% 48% 18% 18%}
+.binding-wax-emblem figcaption{padding:.4rem 0 .15rem;color:#eac3a3;text-transform:uppercase;font:700 .58rem/1.3 var(--mono);letter-spacing:.08em}
+@media(max-width:590px){.binding-frontispiece{grid-template-columns:minmax(0,1fr) clamp(4.65rem,25vw,7.2rem);gap:.65rem}.binding-frontispiece h2{font-size:clamp(2.02rem,8.5vw,3.3rem);overflow-wrap:normal}.binding-frontispiece .binding-pretitle{margin-bottom:.35rem}.binding-frontispiece .binding-motto{margin-top:.5rem}.binding-wax-emblem figcaption{font-size:.46rem;letter-spacing:.035em}}
