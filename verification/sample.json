@@ -1,0 +1,9 @@
+{
+  "payload": "response=Handset rang\ndisplay=Remained dark\ncause=Not established",
+  "signature": "+puoIp1Lqv//Hiw5167vnKD7nKCUPhTegrDrDWim1st+ZZJZh/D/lkmBPJuAsvkNcfEM3zBp0+u9fyuUGCutoQ==",
+  "publicKey": {
+    "key_ops": ["verify"], "ext": true, "kty": "EC", "crv": "P-256",
+    "x": "Pk0cYGdDbYgqJnQywq7-1LiVQqombHOk-eNUlC0pTrw",
+    "y": "MKGt9FiJ0PCLMCrliw4POrusJNj21etYKM4wAgNAhEo"
+  }
+}

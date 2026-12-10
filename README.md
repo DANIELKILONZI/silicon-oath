@@ -8,6 +8,20 @@ Silicon Oath is an offline evidence layer for physical devices. An ordinary Andr
 
 ![Editorial illustration of a technician using one handset to inspect another](./bench.webp)
 
+## Verify a signed inspection yourself
+
+[Try the browser exhibit](https://danielkilonzi.github.io/silicon-oath/#verify), or run the same synthetic inspection locally with Node.js 20+ and no package installs:
+
+```sh
+node verification/verify.mjs             # original: VALID (exit 0)
+node verification/verify.mjs --altered   # changed finding: INVALID (exit 1)
+node --test verification/verify.test.mjs
+```
+
+The handset rang. The display stayed dark. The cause was not established. Change the display finding and the signature fails. The test suite also checks that a different public key cannot verify the record, that malformed signatures fail closed, and that the website checks the same signed bytes.
+
+The fixture uses a demonstration public key, a synthetic record, and ECDSA P-256 with SHA-256. The signature is the 64-byte Web Crypto format, encoded as Base64. The signed text is UTF-8 with LF between lines and no final newline. A valid result means the exact bytes match the signature under the selected key. It does not establish when the inspection happened, which device was inspected, or whether the observation was correct. No production keys, customer data, or diagnostic engine are included.
+
 ## Start with one handoff
 
 The inspection workflow is deployed in three Kenyan repair shops. Financed and insured handsets are our first use case. The question we're testing with partners: can two teams act on the same inspection record without doing the work twice?
