@@ -23,7 +23,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23191922%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22none%22%20stroke%3D%22%23efbb88%22%2F%3E%3Cpath%20d%3D%22M32%2011%2053%2032%2032%2053%2011%2032Z%20M20%2027v13h8l4%204%204-4h8V27h-8l-4%204-4-4z%20M32%2031v13%22%20fill%3D%22none%22%20stroke%3D%22%23efbb88%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fsvg%3E">
 <meta name="theme-color" content="#15161b">
 <title>Silicon Oath | When a device fails, the facts should travel</title>
-<link rel="stylesheet" href="./style.css?v=witness-edition">
+<link rel="stylesheet" href="./style.css?v=travelling-record">
 <script defer src="./signature-exhibit.js"></script>
 </head>
 <body>
@@ -51,7 +51,17 @@
      <g fill="#e8b396" font-family="monospace" font-size="12"><text x="19" y="63">HOST / OFFLINE</text><text x="501" y="63" text-anchor="end">DISPLAY DARK</text></g>
     </svg>
    </div>
-      <div class="witness-annotation"><small>WHAT THE BENCH FOUND</small><p>It rang. The screen stayed dark.</p><a href="#verify">Check the signature on a sample record <span aria-hidden="true">→</span></a></div>
+      <div class="witness-annotation handoff-live">
+ <small>ILLUSTRATIVE RECORD / SAME FINDING AT EVERY DESK</small>
+ <p>It rang. The screen stayed dark.</p>
+ <fieldset class="doorway-handoff">
+   <legend>Pass the record to</legend>
+   <input type="radio" name="witness-route" class="doorway-radio" id="door-bench" aria-controls="door-answer-bench" checked><input type="radio" name="witness-route" class="doorway-radio" id="door-finance" aria-controls="door-answer-finance"><input type="radio" name="witness-route" class="doorway-radio" id="door-claims" aria-controls="door-answer-claims">
+   <div class="doorway-choices"><label for="door-bench">Repair bench</label><label for="door-finance">Device finance</label><label for="door-claims">Claims desk</label></div>
+   <div class="doorway-answers"><div class="doorway-answer" id="door-answer-bench"><strong>Assess the display first.</strong><span>The handset responded. Check the display before treating the whole phone as dead.</span></div><div class="doorway-answer" id="door-answer-finance"><strong>Keep the write-off open.</strong><span>A dark screen alone isn’t a reason to write off the asset. Wait for the display assessment.</span></div><div class="doorway-answer" id="door-answer-claims"><strong>Review before replacing.</strong><span>The finding helps an assessor choose what to investigate. It doesn’t approve a claim.</span></div></div>
+ </fieldset>
+ <a class="doorway-verify" href="#verify">Check the signature on a sample record <span aria-hidden="true">→</span></a>
+</div>
     </figure>
   </div>
 </div>
