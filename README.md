@@ -22,6 +22,26 @@ The handset rang. The display stayed dark. The cause was not established. Change
 
 The fixture uses a demonstration public key, a synthetic record, and ECDSA P-256 with SHA-256. The signature is the 64-byte Web Crypto format, encoded as Base64. The signed text is UTF-8 with LF between lines and no final newline. A valid result means the exact bytes match the signature under the selected key. It does not establish when the inspection happened, which device was inspected, or whether the observation was correct. No production keys, customer data, or diagnostic engine are included.
 
+### Verify outside Silicon Oath
+
+Run `sh verification/check-openssl.sh` with Python 3 and OpenSSL. The checked-in exporter converts the same public demo key and signature from Web Crypto formats (JWK and fixed-width `r || s`) to PEM and ASN.1 DER. It writes the exact signed bytes to a temporary directory. Only OpenSSL decides whether the signature verifies; the check never loads Silicon Oath's browser or Node.js verifier.
+
+| Input | Expected OpenSSL result |
+| --- | --- |
+| Original bytes | Verified |
+| “Remained dark” replaced with “Passed display test” | Rejected |
+| Same finding, with one extra final newline | Rejected |
+
+To inspect the generated files or run the check manually:
+
+```sh
+python3 verification/export-openssl.py docket-export
+openssl dgst -sha256 -verify docket-export/demo-public.pem \
+  -signature docket-export/sample-signature.der docket-export/original.txt
+```
+
+The repository's [verification workflow](https://github.com/DANIELKILONZI/silicon-oath/actions/workflows/verify-docket.yml) runs the same check. This demonstrates interoperability with OpenSSL for the public sample. It is not field validation, production key attestation, or evidence about a real customer device.
+
 ## Start with one handoff
 
 The inspection workflow is deployed in three Kenyan repair shops. Financed and insured handsets are our first use case. The question we're testing with partners: can two teams act on the same inspection record without doing the work twice?

@@ -18,3 +18,5 @@ jobs:
           status=0
           node verification/verify.mjs --altered || status=$?
           test "$status" -eq 1
+      - name: Verify the same bytes with OpenSSL
+        run: sh verification/check-openssl.sh
