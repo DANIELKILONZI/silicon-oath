@@ -31,3 +31,23 @@ body{background:#080c17}.mast,.footer{color:#eef3ff}.mast{border-color:#3b4d74}.
 @media(max-width:470px){.system-rails{grid-template-columns:repeat(3,minmax(0,1fr))}.source-line{font-size:.59rem}.source-line span:not(.source-arrow){padding:.4rem .3rem}.core-surface{padding:.65rem}.core span{font-size:.56rem}}
 @media(max-width:355px){.shell-system{width:calc(100% - 28px)}.hero .system-copy h1{font-size:2.7rem}}
 .case-intro{display:grid;grid-template-columns:1.22fr .78fr;align-items:end;gap:1.35rem}.case-intro p:last-child{color:var(--muted)}.bench-schematic{margin:0 0 .6rem;border:1px solid #a3aec7;padding:.6rem;background:#e2e7f1}.bench-schematic svg{display:block;width:100%;height:auto}.bench-schematic figcaption{font:800 .63rem var(--mono);letter-spacing:.09em;margin-top:.45rem;color:#374564}@media(max-width:730px){.case-intro{grid-template-columns:1fr}.bench-schematic{width:min(100%,31rem)}}
+/* The schematic is a keyboard-operable rail selector. */
+.rail-selector{position:relative;min-width:0;border:0;padding:0;margin:0}
+.rail-selector legend{padding:0 0 .5rem;font:800 .66rem/1.4 var(--mono);letter-spacing:.12em;color:#b2c7f4}
+.rail-radio{position:absolute;width:1px;height:1px;margin:0;opacity:0;clip-path:inset(50%)}
+.rail-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem}
+.rail-choices label{cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:.15rem .38rem;min-height:3.1rem;border:1px solid #647db6;background:#172342;padding:.35rem .43rem;color:#e4edff;font:800 .8rem/1.3 var(--mono);overflow-wrap:anywhere;transition:background .14s,border-color .14s}
+.rail-choices label:hover{background:#29457f;border-color:#9cb8f9}
+.rail-choices small{font:750 .57rem/1.2 var(--mono);color:#baccee}
+.rail-answers{display:grid;margin-top:.65rem;background:#0c162b;border:1px solid #45649f;border-left:3px solid #9affd9;padding:.72rem .88rem}
+.rail-answer{display:none;grid-area:1/1;margin:0}
+.rail-answer h2{font:800 clamp(.98rem,1.45vw,1.19rem)/1.27 system-ui,sans-serif;letter-spacing:-.022em;color:#f0f5ff;margin:0 0 .26rem}
+.rail-answer p{max-width:none;margin:0;color:#cbdaef;font-size:.79rem;line-height:1.47}
+.rail-answer .rail-status{font:800 .61rem/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#a9fce4;margin:0 0 .38rem}
+#select-proof:checked~.rail-choices [for="select-proof"]{border-color:#abd1ff;background:#b3ceff;color:#0b1830}#select-proof:checked~.rail-choices [for="select-proof"] small{color:#244670}#select-proof:focus-visible~.rail-choices [for="select-proof"]{outline:2px solid #a9fce4;outline-offset:2px}#select-proof:checked~.rail-answers #answer-proof{display:block}
+#select-lien:checked~.rail-choices [for="select-lien"]{border-color:#abd1ff;background:#b3ceff;color:#0b1830}#select-lien:checked~.rail-choices [for="select-lien"] small{color:#244670}#select-lien:focus-visible~.rail-choices [for="select-lien"]{outline:2px solid #a9fce4;outline-offset:2px}#select-lien:checked~.rail-answers #answer-lien{display:block}
+#select-insure:checked~.rail-choices [for="select-insure"]{border-color:#abd1ff;background:#b3ceff;color:#0b1830}#select-insure:checked~.rail-choices [for="select-insure"] small{color:#244670}#select-insure:focus-visible~.rail-choices [for="select-insure"]{outline:2px solid #a9fce4;outline-offset:2px}#select-insure:checked~.rail-answers #answer-insure{display:block}
+#select-carbon:checked~.rail-choices [for="select-carbon"]{border-color:#abd1ff;background:#b3ceff;color:#0b1830}#select-carbon:checked~.rail-choices [for="select-carbon"] small{color:#244670}#select-carbon:focus-visible~.rail-choices [for="select-carbon"]{outline:2px solid #a9fce4;outline-offset:2px}#select-carbon:checked~.rail-answers #answer-carbon{display:block}
+#select-amnesia:checked~.rail-choices [for="select-amnesia"]{border-color:#abd1ff;background:#b3ceff;color:#0b1830}#select-amnesia:checked~.rail-choices [for="select-amnesia"] small{color:#244670}#select-amnesia:focus-visible~.rail-choices [for="select-amnesia"]{outline:2px solid #a9fce4;outline-offset:2px}#select-amnesia:checked~.rail-answers #answer-amnesia{display:block}
+@media(max-width:470px){.rail-choices{grid-template-columns:repeat(6,minmax(0,1fr))}.rail-choices label{grid-column:span 2;min-height:2.75rem}.rail-choices label:nth-last-child(-n+2){grid-column:span 3}}
+@media(prefers-reduced-motion:reduce){.rail-choices label{transition:none}}

@@ -23,7 +23,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23111b18%22%2F%3E%3Cpath%20d%3D%22M32%208%2056%2032%2032%2056%208%2032Z%22%20fill%3D%22none%22%20stroke%3D%22%23edc27b%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22m22%2032%207%207%2014-15%22%20fill%3D%22none%22%20stroke%3D%22%23edc27b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <meta name="theme-color" content="#080c17">
 <title>Silicon Oath | The machine is the missing witness</title>
-<link rel="stylesheet" href="./style.css?v=silicon-system">
+<link rel="stylesheet" href="./style.css?v=rail-explorer">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,10 +31,10 @@
 <main id="main">
 <section class="hero shell-system" aria-labelledby="title">
 <div class="system-copy">
-<p class="system-eyebrow"><span></span> SILICON OATH / SYSTEM OVERVIEW</p>
+<p class="system-eyebrow"><span></span> SILICON OATH / OFFLINE EVIDENCE INFRASTRUCTURE</p>
 <h1 id="title">An evidence layer for <em>physical devices.</em></h1>
 <p>An ordinary Android handset inspects compatible equipment offline and signs the findings. Independent teams can verify the same record and use it to make their own decisions about financing, claims, repair or resale.</p>
-<div class="system-actions"><a class="action" href="#case">Open the field docket <span aria-hidden="true">↓</span></a><a href="#roadmap">Explore the five rails</a></div>
+<div class="system-actions"><a class="action" href="#case">Open the field docket <span aria-hidden="true">↓</span></a><a href="#roadmap">Read the architecture notes</a></div>
 </div>
 <figure class="system-plate">
 <figcaption><span>FIG. 01 / EVIDENCE ARCHITECTURE</span><span>THIKA · KE</span></figcaption>
@@ -43,8 +43,16 @@
 <div class="stem" aria-hidden="true"></div>
 <div class="core"><div class="core-surface"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 44 24 24 44 4 24Z M13 25h6l4-11 4 19 4-8h4" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><small>SILICON OATH</small><strong>Signed field docket</strong><span>OBSERVED / UNKNOWN / NOT COLLECTED</span></div></div></div>
 <div class="stem" aria-hidden="true"></div>
-<div class="rail-head"><span>FIVE RAILS</span><span>PLATFORM DIRECTION</span></div>
-<div class="system-rails"><div><span>01</span><strong>proof</strong><small>Portable inspection evidence</small></div><div><span>02</span><strong>lien</strong><small>PayGo and asset finance</small></div><div><span>03</span><strong>insure</strong><small>Repair-or-replace claims</small></div><div><span>04</span><strong>carbon</strong><small>Repair and return to use</small></div><div><span>05</span><strong>amnesia</strong><small>Data-minimized handoff</small></div></div>
+<fieldset class="rail-selector">
+<legend>EXPLORE THE FIVE RAILS</legend>
+<input class="rail-radio" type="radio" name="architecture-rail" id="select-proof" aria-controls="answer-proof" checked>
+<input class="rail-radio" type="radio" name="architecture-rail" id="select-lien" aria-controls="answer-lien">
+<input class="rail-radio" type="radio" name="architecture-rail" id="select-insure" aria-controls="answer-insure">
+<input class="rail-radio" type="radio" name="architecture-rail" id="select-carbon" aria-controls="answer-carbon">
+<input class="rail-radio" type="radio" name="architecture-rail" id="select-amnesia" aria-controls="answer-amnesia">
+<div class="rail-choices"><label for="select-proof"><small>01</small><strong>proof</strong></label><label for="select-lien"><small>02</small><strong>lien</strong></label><label for="select-insure"><small>03</small><strong>insure</strong></label><label for="select-carbon"><small>04</small><strong>carbon</strong></label><label for="select-amnesia"><small>05</small><strong>amnesia</strong></label></div>
+<div class="rail-answers"><section class="rail-answer" id="answer-proof" aria-label="proof use case"><p class="rail-status">Deployed · inspection workflow</p><h2>Can the next technician use the same finding?</h2><p>A technician records what the device did, what couldn’t be established and what wasn’t collected. A recipient with a trusted public key can check that the signed record hasn’t changed.</p></section><section class="rail-answer" id="answer-lien" aria-label="lien use case"><p class="rail-status">In development · device finance</p><h2>Should this returned handset be written off?</h2><p>A lender can consider signed condition evidence before choosing repair, reassessment or write-off. The lender still makes the account and settlement decisions.</p></section><section class="rail-answer" id="answer-insure" aria-label="insure use case"><p class="rail-status">In development · claims</p><h2>Should we pay for a repair or a replacement?</h2><p>A claims team can review what the bench actually observed before authorizing either outcome. The record supports the review; it doesn’t decide coverage.</p></section><section class="rail-answer" id="answer-carbon" aria-label="carbon use case"><p class="rail-status">In development · circularity</p><h2>Did this device actually go back into service?</h2><p>A refurbisher can document the repair and confirm return to use. That record can support lifecycle reporting; it doesn’t establish avoided emissions or create a carbon credit.</p></section><section class="rail-answer" id="answer-amnesia" aria-label="amnesia use case"><p class="rail-status">In development · data minimization</p><h2>What needs to travel with the device?</h2><p>Pass on the condition evidence the next team needs. Leave customer photos, messages and unrelated device contents out of the handoff.</p></section></div>
+</fieldset>
 </div>
 </figure>
 </section>
