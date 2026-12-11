@@ -40,6 +40,31 @@
 </script>
 <link rel="stylesheet" href="./style.css?v=wax-frontispiece">
 <script defer src="./signature-exhibit.js"></script>
+<style>
+.seal-case{--clay:#edb78b;--folio:#fbefde;--desk:#271c23;--ink2:#392820;background:radial-gradient(ellipse at 19% 28%,#4b2b34,transparent 55%),var(--desk);color:#fae8d5;border-block:1px solid #936250;padding:clamp(2.25rem,6vw,6rem) 0}
+.seal-case-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,6vw,5.2rem);align-items:center}
+.seal-case-label,.seal-case-tab,.seal-case-covenant small,.seal-case-finding small{font:750 .68rem/1.4 var(--mono);letter-spacing:.11em}
+.seal-case-intro .seal-case-label{color:var(--clay);margin:0 0 .9rem}
+.seal-case-intro h2{font:700 clamp(2.6rem,6vw,5.4rem)/.97 var(--serif);letter-spacing:-.055em;color:#fff1e2;margin:0 0 1rem}
+.seal-case-intro>p:not(.seal-case-label){max-width:42ch;color:#ebd3c1;margin:0 0 1rem}
+.seal-case-intro .seal-case-lead{font-size:clamp(1.05rem,1.7vw,1.3rem)}
+.seal-case-covenant{display:inline-flex;gap:.72rem;align-items:center;padding:.38rem .65rem .38rem .4rem;border:1px solid #996c55;color:#ffdfbd;text-decoration:none;margin-top:.45rem}
+.seal-case-covenant:hover{background:#56333a}.seal-case-covenant img{object-fit:cover;border-radius:50%;display:block}.seal-case-covenant small{display:block;font-size:.59rem;color:var(--clay)}
+.seal-case-docket{min-width:0;border:1px solid #c29271;background:var(--folio);color:var(--ink2);box-shadow:7px 8px 0 #171218}
+.seal-case-tab{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.72rem 1rem;background:#40262c;color:#ffddbd;border-bottom:1px solid #c29271}
+.seal-case-paper{padding:clamp(.9rem,2.5vw,1.45rem)}
+.seal-case-paper dl{margin:0 0 .95rem}.seal-case-paper dl>div{padding:.54rem .6rem;border-bottom:1px solid #d5bda6;display:grid;grid-template-columns:minmax(7.4rem,.85fr) minmax(0,1.15fr);gap:.5rem;align-items:center}
+.seal-case-paper dt{font-weight:650;color:#604637}.seal-case-paper dd{margin:0;font-weight:700;overflow-wrap:anywhere}.seal-case-finding{background:#f0d8bd;box-shadow:inset 3px 0 #9b5539}.seal-case-finding small{display:block;font-size:.53rem;padding-top:.08rem;letter-spacing:.04em}
+.seal-case-receipt{border:1px solid #b89a78;border-left:4px solid #957552;padding:.6rem .7rem;background:#fff8ed;margin-bottom:.75rem}
+.seal-case-receipt .seal-case-label{color:#684b35;margin:0 0 .2rem}.seal-case-receipt [role=status]{font-weight:720;margin:0;line-height:1.4}
+.seal-case-receipt:has([data-state=valid]){border-left-color:#537343;background:#eef2e1}.seal-case-receipt:has([data-state=invalid]),.seal-case-receipt:has([data-state=error]){border-left-color:#a43f31;background:#ffebe3}
+.seal-case-docket:has([data-state=invalid]) .seal-case-finding{background:#f6d6ca;box-shadow:inset 3px 0 #a43f31;color:#722d24}
+.seal-case-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.seal-case-controls button{min-height:44px;font:700 .84rem/1.3 system-ui,sans-serif;background:#512d31;color:#fff0dd;border:1px solid #753f36;padding:.55rem .6rem;cursor:pointer}
+.seal-case-controls button:disabled{background:#eadbcb;color:#695346;border-color:#bc9f86;cursor:default}.seal-case-controls button:not(:disabled):hover{background:#6b393d}.seal-case-controls button:focus-visible{outline:2px solid #603332;outline-offset:3px}
+.seal-case-limits{font-size:.88rem;margin:.85rem 0 0}.seal-case-limits summary{cursor:pointer;font-weight:700}.seal-case-limits p{margin:.4rem 0 0}.seal-case-note{font-size:.76rem;color:#61493b;margin:.85rem 0 0}
+@media(max-width:790px){.seal-case-grid{grid-template-columns:1fr}.seal-case-intro>p:not(.seal-case-label){max-width:55ch}}
+@media(max-width:420px){.seal-case .wrap{width:calc(100% - 32px)}.seal-case-controls{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -149,21 +174,29 @@
     </div>
   </div>
 </section>
-<section class="seal-exhibit" id="verify" aria-labelledby="verify-title">
- <div class="wrap seal-layout">
-  <div class="seal-intro">
-   <p class="seal-kicker">FIELD EXHIBIT / RECORD INTEGRITY</p>
-   <h2 id="verify-title">Change one finding.<br>Break the seal.</h2>
-   <p>Anyone can edit text in a screenshot. Here, your browser checks a real digital signature against the exact bytes of a sample inspection record. Try changing the display finding and watch what happens.</p>
-   <p class="article-ref"><a href="#article-7">VII · Let the record speak</a></p><p class="seal-limit">A valid signature means the record matches what was signed. It cannot prove that the observation was correct, current, or tied to the handset in front of you.</p>
+<section class="seal-case" id="verify" aria-labelledby="verify-title">
+ <div class="wrap seal-case-grid">
+  <div class="seal-case-intro">
+   <p class="seal-case-label">THE SECOND BENCH / FIELD EXHIBIT 01</p>
+   <h2 id="verify-title">Who changed<br>the finding?</h2>
+   <p class="seal-case-lead">The handset rang. Its screen stayed dark. Now imagine the next bench receives a record that says the display passed.</p>
+   <p>Rewrite one line in the sample. Your browser will test the edited record against the original signature.</p>
+   <a class="seal-case-covenant" href="#article-7"><img src="./covenant-wax-seal.webp" width="52" height="52" loading="lazy" alt=""><span><small>THE COVENANT / ARTICLE VII</small>Let the record speak</span><span aria-hidden="true">↗</span></a>
   </div>
-  <div class="seal-console">
-   <div class="seal-top"><span>SAMPLE INSPECTION RECORD</span><span>PUBLIC DEMO KEY</span></div>
-   <dl><div><dt>Response</dt><dd>Handset rang</dd></div><div><dt>Display</dt><dd id="sample-display">Remained dark</dd></div><div><dt>Cause</dt><dd>Not established</dd></div></dl>
-   <div class="seal-result" id="sample-result" data-state="idle" role="status">Checking the original sample…</div>
-   <div class="seal-buttons"><button id="sample-edit" type="button" disabled>Alter the display finding</button><button id="sample-reset" type="button" disabled>Restore the original</button></div>
-   <p class="seal-foot">Verification runs in this browser. No data is submitted. This sample uses a separate demonstration key and does not test the production signing system.</p>
-   <noscript><p>The interactive signature check requires JavaScript.</p></noscript>
+  <div class="seal-case-docket" aria-label="Interactive sample inspection docket">
+   <div class="seal-case-tab"><span>CONDITION RECORD</span><span>DEMO · 001</span></div>
+   <div class="seal-case-paper">
+    <dl>
+     <div><dt>Response</dt><dd>Handset rang</dd></div>
+     <div class="seal-case-finding"><dt>Display <small>LINE UNDER TEST</small></dt><dd><span id="sample-display">Remained dark</span></dd></div>
+     <div><dt>Cause</dt><dd>Not established</dd></div>
+    </dl>
+    <div class="seal-case-receipt"><p class="seal-case-label">SIGNATURE VERDICT</p><p id="sample-result" data-state="idle" role="status" aria-live="polite">Checking the original sample…</p></div>
+    <div class="seal-case-controls"><button id="sample-edit" type="button" disabled>Write “Passed display test”</button><button id="sample-reset" type="button" disabled>Restore signed finding</button></div>
+    <details class="seal-case-limits"><summary>What does the seal actually prove?</summary><p>A valid signature means the exact record matches what was signed by the key being checked. It doesn’t prove the finding was correct, current, or about the handset in front of you.</p></details>
+    <p class="seal-case-note">Synthetic record and public demo key. Verification runs in this browser and submits no data. This is not a test of production signing.</p>
+    <noscript><p>The interactive check needs JavaScript and a browser that supports local signature verification.</p></noscript>
+   </div>
   </div>
  </div>
 </section>
