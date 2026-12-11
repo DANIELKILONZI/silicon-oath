@@ -4,7 +4,7 @@
 
 Silicon Oath is an offline evidence layer for physical devices. An ordinary Android handset becomes the inspection station. On supported hardware it runs authorized, read-only checks and produces a signed record that a repairer, lender, or insurer can verify.
 
-**[Visit Silicon Oath](https://danielkilonzi.github.io/silicon-oath/)** · [Read the founder essay](https://medium.com/@dnlkilonzi/the-machine-is-the-missing-witness-50430eec36c2) · [Discuss a pilot](https://www.linkedin.com/company/silicon-oath/services/request-proposal)
+**[Visit Silicon Oath](https://danielkilonzi.github.io/silicon-oath/)** · [Read the founder essay](https://medium.com/@dnlkilonzi/the-machine-is-the-missing-witness-50430eec36c2) · [Discuss a pilot](https://danielkilonzi.github.io/silicon-oath/#pilot)
 
 ![Editorial illustration of a technician using one handset to inspect another](./bench.webp)
 
@@ -54,7 +54,7 @@ The record separates three things: **what the device did**, **what the inspector
 
 ## About this repository
 
-This repository contains the **public website only**, not the diagnostic engine or private product materials. The site is static: no analytics, form backend, or build dependencies. The pilot link opens LinkedIn.
+This repository contains the **public website only**, not the diagnostic engine or private product materials. The site is static: no analytics, form backend, or build dependencies. The pilot link opens the public pilot page and its Google Forms intake.
 
 - **Preview locally:** open `index.html` in a browser, or run `python3 -m http.server 8000` from the repository root.
 - **Publishing:** GitHub Pages serves the root of `main`. Keep `.nojekyll` and use relative links for local assets so they resolve under the project URL.
