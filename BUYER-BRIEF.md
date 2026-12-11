@@ -2,6 +2,8 @@
 
 **A field brief for returns, repair, claims, and device-finance teams**
 
+[Open the one-page PDF to download or forward](./Silicon-Oath-Five-Handset-Pilot.pdf).
+
 A returned handset rings, but the display stays dark. One team writes “no power”; another sends it back for inspection. The first team already has an observation that changes where the second team should look. Can that observation survive the handoff?
 
 Silicon Oath uses an ordinary Android phone to run authorized, read-only checks on supported handsets. It signs the inspection record offline. The next team can check whether that record changed after signing without taking the first team’s word for it.
