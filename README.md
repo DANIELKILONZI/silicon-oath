@@ -44,6 +44,8 @@ The repository's [verification workflow](https://github.com/DANIELKILONZI/silico
 
 ## Start with one handoff
 
+**[Read the one-page buyer brief](./BUYER-BRIEF.md)** if you’re deciding whether to run a pilot or forwarding it to a colleague.
+
 The inspection workflow is deployed in Kenyan repair workflows. Financed and insured handsets are our first use case. The question we're testing with partners: can two teams act on the same inspection record without doing the work twice?
 
 A pilot compares one returns, repair, or claims decision across **five authorized test handsets**. We measure time to decision, repeated checks, and agreement with the existing bench process. No live customer data or production integration is needed.
