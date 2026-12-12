@@ -14,6 +14,8 @@ Silicon Oath uses an ordinary Android phone to run authorized, read-only checks 
 
 ### Test one decision you already make
 
+[Open the blank pilot scorecard](./PILOT-SCORECARD.md) to see what both reviewers will record before you scope the test.
+
 Pick **one**: send a return to the display bench or request a fresh inspection; escalate a claim or ask the first bench for more evidence; set aside a financed handset for reassessment or route it for repair. Your existing decision rules stay in place.
 
 | Step | What your team does |
