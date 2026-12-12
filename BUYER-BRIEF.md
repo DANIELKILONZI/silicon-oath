@@ -8,6 +8,10 @@ A returned handset rings, but the display stays dark. One team writes “no powe
 
 Silicon Oath uses an ordinary Android phone to run authorized, read-only checks on supported handsets. It signs the inspection record offline. The next team can check whether that record changed after signing without taking the first team’s word for it.
 
+### When a trade-in estimate changes
+
+[Follow a sample from intake to valuation](https://danielkilonzi.github.io/silicon-oath/device-evidence.html#trade-in-handoff). The phone rings without showing answer controls. The valuation desk can explain why it put the grade on hold without calling the display faulty. Keep the bench observation, the grading rule, and the decision separate so a reviewer can tell which one changed.
+
 ### See the difference before you take a meeting
 
 [Open the signature exhibit](https://danielkilonzi.github.io/silicon-oath/#verify). Change “Remained dark” to “Passed display test.” The edited record fails verification; restore the original and it passes. The sample is synthetic. The signature check is real and runs in the browser. It proves that the signed record stayed intact under the demonstration key, not that the technician was right, the observation is current, or the record belongs to the handset on your desk.
@@ -16,7 +20,7 @@ Silicon Oath uses an ordinary Android phone to run authorized, read-only checks 
 
 [Open the blank pilot scorecard](./PILOT-SCORECARD.md) to see what both reviewers will record before you scope the test.
 
-Pick **one**: send a return to the display bench or request a fresh inspection; escalate a claim or ask the first bench for more evidence; set aside a financed handset for reassessment or route it for repair. Your existing decision rules stay in place.
+Pick **one**: explain a changed or held trade-in estimate; send a return to the display bench or request a fresh inspection; escalate a claim or ask the first bench for more evidence; set aside a financed handset for reassessment or route it for repair. Your existing decision rules stay in place.
 
 | Step | What your team does |
 | --- | --- |
