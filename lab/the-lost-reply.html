@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lost Reply · Workflow Rehearsal</title>
+<style>
+:root{color-scheme:dark;--bg:#181416;--panel:#251e20;--ink:#faf0e2;--muted:#d4c2b9;--line:#66504b;--accent:#ffc29a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}.wrap{max-width:60rem;margin:auto;padding:clamp(1.1rem,5vw,3.5rem)}small,.label{letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;color:var(--accent)}h1{font:700 clamp(3rem,8vw,6rem)/.95 Georgia,serif;margin:.45rem 0 .8rem;letter-spacing:-.05em}h2{margin:.1rem 0 .6rem;font:700 clamp(1.5rem,4vw,2rem)/1.15 Georgia,serif}p{margin:.35rem 0 .85rem}.lede{max-width:58ch;color:var(--muted)}.scenarios,.buttons{display:flex;gap:.6rem;flex-wrap:wrap}button{background:#35292b;color:var(--ink);border:1px solid #936b5e;padding:.68rem .85rem;border-radius:.32rem;min-height:44px;font:inherit;cursor:pointer;text-align:left}button[aria-pressed=true]{background:var(--accent);color:#231719;border-color:var(--accent);font-weight:650}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:hover:not([aria-pressed=true]){background:#543934}.panel{margin-top:1.1rem;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);padding:clamp(1rem,3vw,1.6rem)}.contract{margin-block:1rem;color:var(--muted)}.evidence,.outcome{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}.readout{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.65rem 0}.readout>div{background:#1c1619;padding:.8rem}.readout strong{display:block;font:700 clamp(1.2rem,3vw,1.6rem) Georgia,serif}.outcome p{color:var(--muted)}footer{margin-top:1.4rem;color:var(--muted);font-size:.9rem}a{color:var(--accent);text-underline-offset:.2em}@media(max-width:440px){.readout{grid-template-columns:1fr}.buttons button{flex:1 1 10rem}}
+</style></head><body><main class="wrap">
+<small>Daniel Kilonzi · Workflow rehearsal 03</small>
+<h1>The Lost Reply.</h1><p class="lede">Three identical timeouts. Three different things happened. You’re the operator. Will you send it again?</p>
+<nav class="scenarios" aria-label="Choose a scenario" id="cases"></nav>
+<section class="panel" aria-labelledby="case-title">
+<p class="label">Operator record · Demo job A-018</p><h2 id="case-title">01 · Lost reply</h2><p id="opening"></p>
+<button id="inspect" type="button">Inspect the destination</button><p class="evidence" id="evidence" role="status">No receipt checked yet.</p>
+<div class="buttons" aria-label="Choose an action"><button type="button" data-act="retry">Retry the request</button><button type="button" data-act="recover">Recover the result</button><button type="button" data-act="hold">Hold for review</button></div>
+<section class="outcome" aria-label="Decision result" aria-live="polite"><div class="readout"><div><span class="label">Verdict</span><strong id="verdict">Awaiting decision</strong></div><div><span class="label">Review entries</span><strong id="count">Not checked</strong></div></div><p id="detail">Choose one action. Switch scenarios to start fresh.</p></section>
+</section>
+<noscript>This offline rehearsal needs JavaScript. Use the <a href="https://github.com/DANIELKILONZI/DANIELKILONZI/blob/main/workflow-rehearsals/RETRY-OR-HOLD.md">text version</a> instead.</noscript>
+<footer>Simulation only. No n8n instance, API key, uploads, or network calls. <a href="https://github.com/DANIELKILONZI/DANIELKILONZI/blob/main/workflow-rehearsals/README.md">Try the public n8n workflows</a> · <a href="https://www.linkedin.com/in/daniel-kimeu/">Bring Daniel a dummy case</a></footer>
+</main><script>
+"use strict";
+const scenarios=[{"id":"lost","title":"01 · Lost reply","opening":"The review entry was created, but the worker’s reply disappeared. The orchestrator only sees a timeout.","receipt":"Receipt found: review entry R-018 belongs to this exact job.","actual":"Existing review entry","initial":1,"good":"recover"},{"id":"missing","title":"02 · Never arrived","opening":"The request failed before it reached the review desk. The orchestrator only sees a timeout.","receipt":"The destination’s audit log confirms the request never arrived. The same job reference can be safely submitted.","actual":"No review entry before retry","initial":0,"good":"retry"},{"id":"unknown","title":"03 · Can’t verify","opening":"The worker timed out and the destination’s audit lookup is unavailable. The orchestrator only sees a timeout.","receipt":"Lookup unavailable. The system has no evidence either way.","actual":"Unknown to the operator","initial":null,"good":"hold"}];
+function decide(s,action,inspected){
+  if(action==="retry"){
+    if(s.initial===null)return {count:null,stance:"Unproven",detail:"You sent a second request without knowing what the first did. A duplicate is possible."};
+    if(s.initial===1)return {count:2,stance:"Duplicate",detail:"You opened a second review entry for a job that had already finished."};
+    return {count:1,stance:inspected?"Safe retry":"Lucky retry",detail:inspected?"The audit confirmed no first action. The retry created one review entry.":"It worked this time. Before checking, the same timeout could have meant the first request succeeded."};
+  }
+  if(action==="recover")return s.initial===1&&inspected?{count:1,stance:"Recovered",detail:"You used the exact-job receipt. No new entry was created."}:{count:inspected?s.initial:null,stance:"No verified receipt",detail:"You cannot recover a result you haven’t verified. Inspect the destination or hold."};
+  return {count:s.initial,stance:s.initial===null?"Held for review":"Held",detail:s.initial===null?"No second request was sent. Leave the job reference for whoever can check the destination.":"Nothing new was sent. Check the destination to see whether you can advance safely."};
+}
+const get=id=>document.getElementById(id), container=get("cases");
+let index=0, inspected=false;
+const controls=scenarios.map((s,i)=>{const b=document.createElement("button");b.type="button";b.textContent=s.title;b.addEventListener("click",()=>select(i));container.append(b);return b;});
+function select(i){index=i;inspected=false;const s=scenarios[i];get("case-title").textContent=s.title;get("opening").textContent=s.opening;get("evidence").textContent="No receipt checked yet.";get("verdict").textContent="Awaiting decision";get("count").textContent="Not checked";get("detail").textContent="Choose one action. Switch scenarios to start fresh.";controls.forEach((c,n)=>c.setAttribute("aria-pressed",String(n===i)));}
+get("inspect").addEventListener("click",()=>{inspected=true;get("evidence").textContent=scenarios[index].receipt;});
+document.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",()=>{const r=decide(scenarios[index],b.dataset.act,inspected);get("verdict").textContent=r.stance;get("count").textContent=r.count===null?"Unknown":String(r.count);get("detail").textContent=r.detail+" This choice is scored independently; it does not change the starting incident.";}));
+select(0);
+</script></body></html>
