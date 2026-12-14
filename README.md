@@ -1,12 +1,16 @@
 # Silicon Oath
 
-**Evidence that travels with the device.**
+**The handset rang. The display stayed dark. The cause was unknown.**
 
-Silicon Oath is an offline evidence layer for physical devices. An ordinary Android handset becomes the inspection station. On supported hardware it runs authorized, read-only checks and produces a signed record that a repairer, lender, or insurer can verify.
+That is enough to record a finding, but not enough to quote a screen replacement. Silicon Oath is an offline inspection and evidence project for physical devices. On supported hardware, an ordinary Android handset acts as the inspection station for authorized, read-only checks. A signed record can travel to the next repair, returns, or claims desk.
 
-**[Visit Silicon Oath](https://danielkilonzi.github.io/silicon-oath/)** · [Read the founder essay](https://medium.com/@dnlkilonzi/the-machine-is-the-missing-witness-50430eec36c2) · [Discuss a pilot](https://danielkilonzi.github.io/silicon-oath/#pilot)
+| The record says | What the next desk can do |
+| --- | --- |
+| The handset rang; the display stayed dark. | Keep the observation without inheriting a diagnosis. |
+| The cause was not established. | Decide which check to run before quoting or grading. |
+| The signed bytes match the public key. | Verify integrity without treating the signature as proof that the finding was correct. |
 
-![Editorial illustration of a technician using one handset to inspect another](./bench.webp)
+**[Change a signed finding in the browser](https://danielkilonzi.github.io/silicon-oath/#verify)** · [Read the five-handset pilot brief](./BUYER-BRIEF.md) · [Founder essay](https://medium.com/@dnlkilonzi/the-machine-is-the-missing-witness-50430eec36c2)
 
 ## Verify a signed inspection yourself
 
@@ -46,7 +50,7 @@ The repository's [verification workflow](https://github.com/DANIELKILONZI/silico
 
 **[Read the one-page buyer brief](./BUYER-BRIEF.md)** if you’re deciding whether to run a pilot or forwarding it to a colleague.
 
-The inspection workflow is deployed in Kenyan repair workflows. Financed and insured handsets are our first use case. The question we're testing with partners: can two teams act on the same inspection record without doing the work twice?
+Financed and insured handset returns are the first proposed pilot use case. The question: can two teams act on the same inspection record without doing the work twice?
 
 A pilot compares one returns, repair, or claims decision across **five authorized test handsets**. We measure time to decision, repeated checks, and agreement with the existing bench process. No live customer data or production integration is needed.
 
@@ -61,3 +65,4 @@ This repository contains the **public website only**, not the diagnostic engine 
 - **Preview locally:** open `index.html` in a browser, or run `python3 -m http.server 8000` from the repository root.
 - **Publishing:** GitHub Pages serves the root of `main`. Keep `.nojekyll` and use relative links for local assets so they resolve under the project URL.
 - **Site files:** `index.html` contains the copy; `style.css` controls the layout; `bench.webp` is an editorial illustration, not a field photograph.
+
