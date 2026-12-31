@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-KE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Verify any Silicon Oath 360° Hardware Certificate locally in your browser using Ed25519 &amp; Android Hardware TEE cryptography. Zero tracking, 0% customer data access.">
+<meta property="og:title" content="Silicon Oath | Live Cryptographic Certificate Verifier">
+<meta property="og:description" content="Scan or paste any Silicon Oath 360° Anti-Scam Certificate (SO-CERT v3) to verify authenticity, hardware DNA, battery truth, and M-KOPA/Knox status in 1 second.">
+<meta property="og:image" content="https://danielkilonzi.github.io/silicon-oath/covenant-share.jpg">
+<meta name="theme-color" content="#15161b">
+<title>Silicon Oath | Verify Hardware Certificate</title>
+<link rel="stylesheet" href="./style.css?v=wax-frontispiece">
+<script defer src="./cert-verifier.js"></script>
+<style>
+  body{background:radial-gradient(ellipse at 18% 12%,#4b2b34,transparent 52%),#1b1419;color:#fae8d5;min-height:100vh;margin:0}
+  .v-wrap{max-width:760px;margin:0 auto;padding:clamp(1.2rem,4vw,2.6rem) 1rem 3.5rem}
+  .v-head{display:flex;align-items:center;gap:.9rem;margin-bottom:1.4rem;flex-wrap:wrap}
+  .v-head img{width:54px;height:54px;border-radius:50%;border:1px solid #c29271;object-fit:cover}
+  .v-eyebrow{font:700 .7rem/1.3 var(--mono,monospace);letter-spacing:.12em;color:#edb78b;text-transform:uppercase;margin:0}
+  .v-head h1{font:700 clamp(1.6rem,5vw,2.4rem)/1.05 var(--serif,Georgia,serif);color:#fff1e2;margin:.15rem 0 0}
+  .v-lead{color:#e6cdb9;font-size:.98rem;line-height:1.5;margin:0 0 1.25rem}
+  .v-panel{background:#271c23;border:1px solid #936250;padding:1rem;box-shadow:6px 6px 0 #120d11;margin-bottom:1.25rem}
+  .v-panel label{display:block;font:700 .72rem/1.4 var(--mono,monospace);letter-spacing:.09em;color:#edb78b;text-transform:uppercase;margin-bottom:.45rem}
+  .v-panel textarea{width:100%;box-sizing:border-box;min-height:84px;background:#161015;color:#fff2e3;border:1px solid #754e41;padding:.65rem;font:500 .8rem/1.45 var(--mono,monospace);resize:vertical}
+  .v-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.75rem}
+  .v-btn{cursor:pointer;border:1px solid #c29271;background:#56333a;color:#fff2e3;font:700 .78rem/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;padding:.72rem 1rem}
+  .v-btn:hover{background:#6d4049}
+  .v-btn.alt{background:transparent;color:#ebd3c1;border-color:#754e41}
+  .v-btn.danger{background:#5a1e1e;border-color:#e07a5f;color:#ffded6}
+  .v-card{border:1px solid #c29271;background:#fbefde;color:#392820;box-shadow:7px 8px 0 #120d11;margin-bottom:1.4rem;overflow:hidden}
+  .v-card[data-state="valid"] .v-banner{background:#184a2c;color:#e7ffef}
+  .v-card[data-state="warn"] .v-banner{background:#734b12;color:#fff4db}
+  .v-card[data-state="invalid"] .v-banner{background:#6d1b1b;color:#ffe6e6}
+  .v-banner{padding:.75rem 1rem;font:750 .76rem/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase}
+  .v-body{padding:1rem 1.1rem}
+  .v-body h2{margin:0 0 .35rem;font:700 clamp(1.2rem,3.5vw,1.55rem)/1.18 var(--serif,Georgia,serif);color:#271c23}
+  .v-sub{margin:0 0 .9rem;font-size:.92rem;color:#583e31;line-height:1.45}
+  .v-body dl{margin:0 0 .9rem;border-top:1px solid #d5bda6}
+  .v-body dl>div{display:grid;grid-template-columns:minmax(7.5rem,.85fr) minmax(0,1.25fr);gap:.5rem;padding:.52rem .4rem;border-bottom:1px solid #d5bda6}
+  .v-body dt{font-weight:700;color:#604637;font-size:.84rem}
+  .v-body dd{margin:0;font-weight:700;color:#271c23;font-size:.88rem;overflow-wrap:anywhere;font-family:var(--mono,monospace)}
+  .v-meta{font:600 .72rem/1.45 var(--mono,monospace);color:#755745;margin-top:.5rem}
+  .v-foot{border-top:1px solid #593b32;padding-top:1rem;display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;font-size:.84rem;color:#d6bba6}
+  .v-foot a{color:#edb78b;text-decoration:none;font-weight:700}
+  .v-foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<main class="v-wrap">
+  <header class="v-head">
+    <a href="./" aria-label="Silicon Oath Home"><img src="./covenant-wax-seal.webp" alt="Silicon Oath Seal"></a>
+    <div>
+      <p class="v-eyebrow">Silicon Oath // Independent Cryptographic Registry</p>
+      <h1>Verify Hardware Certificate</h1>
+    </div>
+  </header>
+
+  <p class="v-lead">
+    Every Silicon Oath 360° Anti-Scam Certificate (<strong>SO-CERT v3</strong>) is asymmetrically signed against our cold Ed25519 Root Authority. Verification runs <strong>100% inside your browser</strong> — zero personal data leaves your device (Kenya ODPC Act 2019 §41).
+  </p>
+
+  <section id="result-card" class="v-card" hidden>
+    <div id="result-badge" class="v-banner">CHECKING...</div>
+    <div class="v-body">
+      <h2 id="result-title"></h2>
+      <p id="result-sub" class="v-sub"></p>
+      <dl id="result-fields"></dl>
+      <div class="v-actions">
+        <button id="btn-tamper" type="button" class="v-btn danger" hidden>Simulate Forgery (Alter Score to 100/100)</button>
+      </div>
+      <p id="rev-status" class="v-meta"></p>
+    </div>
+  </section>
+
+  <section class="v-panel">
+    <label for="token-input">Paste Certificate Token or Verification Link (SO-CERT|v3|...)</label>
+    <textarea id="token-input" placeholder="Paste SO-CERT|v3|... token or scanned URL here..."></textarea>
+    <div class="v-actions">
+      <button id="btn-verify" type="button" class="v-btn">Verify Cryptographic Signature</button>
+      <button id="btn-clear" type="button" class="v-btn alt">Clear</button>
+    </div>
+  </section>
+
+  <footer class="v-foot">
+    <div>
+      <strong>Silicon Oath Limited</strong> · Nairobi, Kenya<br>
+      0% Customer Data Loss · Samsung Knox 0x0 Safe · Anti-Scam Hardware Truth
+    </div>
+    <div>
+      <a href="./">← Silicon Oath Home</a> ·
+      <a href="https://wa.me/254798489594?text=Hello%20Silicon%20Oath%2C%20I%20want%20to%20verify%20or%20certify%20a%20phone" target="_blank" rel="noopener">WhatsApp Support (+254 798 489 594)</a>
+    </div>
+  </footer>
+</main>
+</body>
+</html>
