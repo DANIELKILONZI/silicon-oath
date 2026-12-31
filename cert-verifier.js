@@ -60,8 +60,16 @@
     return out;
   }
 
+  const MAX_PROOF_BYTES = 32768;
+
   async function unpackProof(b64u) {
+    if (String(b64u || "").length > MAX_PROOF_BYTES * 2) {
+      throw new Error("Proof envelope exceeds 32KB safety limit.");
+    }
     const raw = b64uToBytes(b64u);
+    if (raw.length > MAX_PROOF_BYTES) {
+      throw new Error("Proof blob exceeds 32KB safety limit.");
+    }
     let jsonBytes = raw;
     let zlibSlice = null;
     if (raw.length >= 3 && raw[0] === 0x5a && raw[1] === 0x78) {
@@ -79,10 +87,16 @@
       writer.write(zlibSlice);
       writer.close();
       const chunks = [];
+      let totalBytes = 0;
       const reader = ds.readable.getReader();
       while (true) {
         const { value, done } = await reader.read();
         if (done) break;
+        totalBytes += value.length;
+        if (totalBytes > MAX_PROOF_BYTES) {
+          await reader.cancel();
+          throw new Error("Compressed proof exceeds 32KB safety limit (zip-bomb blocked).");
+        }
         chunks.push(value);
       }
       jsonBytes = concatBytes(...chunks);
