@@ -295,6 +295,9 @@
 
   function freshnessInfo(issuedTs, nowTs) {
     if (!issuedTs) return { tag: "LEGACY_NO_TIMESTAMP", note: "No issuance timestamp recorded.", ageHours: null };
+    if (issuedTs > nowTs + 600) {
+      return { tag: "FUTURE_CLOCK_SKEW", note: "WARNING: Certificate timestamp is in the future — verify station/device clock before trusting!", ageHours: -1 };
+    }
     const ageH = Math.max(0, (nowTs - issuedTs) / 3600);
     if (ageH <= 48) return { tag: "FRESH", note: `Freshly verified (${ageH.toFixed(1)}h ago — valid 7-day escrow window).`, ageHours: ageH };
     if (ageH <= 168) return { tag: "AGING", note: `Issued ${(ageH / 24).toFixed(1)} days ago — confirm hardware has not been opened since.`, ageHours: ageH };
