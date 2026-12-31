@@ -305,16 +305,17 @@
   }
 
   function normalizePayloadInput(rawInput) {
-    let txt = String(rawInput || "").trim().replace(/^[`"']+|[`"']+$/g, "");
+    let txt = String(rawInput || "").trim();
     if (!txt) return "";
-    // Support full URLs like https://danielkilonzi.github.io/silicon-oath/verify.html#SO-CERT|v3|...
-    const hashIdx = txt.indexOf("#SO-CERT|");
-    if (hashIdx >= 0) {
-      txt = txt.slice(hashIdx + 1);
+    // Support pasting an ENTIRE multi-line WhatsApp report bubble, verify URL, or raw token!
+    const hashMatch = txt.match(/#(SO-CERT\|v[23]\|[^\s"'<>`]+)/);
+    if (hashMatch) {
+      txt = hashMatch[1];
     } else {
-      const m = txt.match(/(SO-CERT\|v[23]\|[^\s"'<>`]+)/);
-      if (m) txt = m[1];
+      const m = txt.match(/(SO-CERT\|v[23]\|[^\r\n"'<>`]+)/);
+      if (m) txt = m[1].trim();
     }
+    txt = txt.replace(/^[`"']+|[`"']+$/g, "");
     try {
       if (/%[0-9a-fA-F]{2}/.test(txt)) txt = decodeURIComponent(txt);
     } catch {
@@ -423,7 +424,7 @@
 
       return {
         authentic: true,
-        status: fresh.tag === "STALE_EXPIRED" ? "AUTHENTIC_BUT_EXPIRED" : "AUTHENTIC",
+        status: fresh.tag === "STALE_EXPIRED" ? "AUTHENTIC_BUT_EXPIRED" : (fresh.tag === "FUTURE_CLOCK_SKEW" ? "AUTHENTIC_FUTURE_CLOCK" : "AUTHENTIC"),
         cryptoTier,
         platform,
         seal: sealClaim,
@@ -475,8 +476,11 @@
 
     if (res.authentic) {
       const isExp = res.status === "AUTHENTIC_BUT_EXPIRED";
-      box.dataset.state = isExp ? "warn" : "valid";
-      badge.textContent = isExp ? "AUTHENTIC • EXPIRED (>7 DAYS)" : "✓ AUTHENTIC SILICON OATH CERTIFICATE";
+      const isFut = res.status === "AUTHENTIC_FUTURE_CLOCK";
+      box.dataset.state = (isExp || isFut) ? "warn" : "valid";
+      badge.textContent = isExp
+        ? "AUTHENTIC • EXPIRED (>7 DAYS)"
+        : (isFut ? "⚠ AUTHENTIC • FUTURE CLOCK SKEW" : "✓ AUTHENTIC SILICON OATH CERTIFICATE");
       title.textContent = `${res.model} — ${res.score} (${res.verdict})`;
       sub.textContent = `${res.freshNote} Verified locally against Silicon Oath Root Key (${res.cryptoTier}).`;
       const isAndroid = res.platform === "ANDROID";
