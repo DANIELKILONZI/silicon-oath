@@ -84,8 +84,8 @@
       }
       const ds = new DecompressionStream("deflate");
       const writer = ds.writable.getWriter();
-      writer.write(zlibSlice);
-      writer.close();
+      writer.write(zlibSlice).catch(() => {});
+      writer.close().catch(() => {});
       const chunks = [];
       let totalBytes = 0;
       const reader = ds.readable.getReader();
@@ -94,7 +94,7 @@
         if (done) break;
         totalBytes += value.length;
         if (totalBytes > MAX_PROOF_BYTES) {
-          await reader.cancel();
+          await reader.cancel().catch(() => {});
           throw new Error("Compressed proof exceeds 32KB safety limit (zip-bomb blocked).");
         }
         chunks.push(value);
@@ -455,6 +455,8 @@
       revMeta,
     };
   }
+
+  globalThis.__SO_VERIFY__ = verifyCertificate;
 
   // ---------- UI Binding ----------
   const $ = id => document.getElementById(id);
