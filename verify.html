@@ -8,11 +8,12 @@
 <meta property="og:description" content="Scan or paste any Silicon Oath 360° Anti-Scam Certificate (SO-CERT v3) to verify authenticity, hardware DNA, battery truth, and M-KOPA/Knox status in 1 second.">
 <meta property="og:image" content="https://danielkilonzi.github.io/silicon-oath/covenant-share.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23191922%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22none%22%20stroke%3D%22%23efbb88%22%2F%3E%3Cpath%20d%3D%22M32%2011%2053%2032%2032%2053%2011%2032Z%20M20%2027v13h8l4%204%204-4h8V27h-8l4%204-4-4z%20M32%2031v13%22%20fill%3D%22none%22%20stroke%3D%22%23efbb88%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fsvg%3E">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#15161b">
 <title>Silicon Oath | Verify Hardware Certificate &amp; The Covenant</title>
 <link rel="stylesheet" href="./style.css?v=wax-frontispiece">
 <script defer src="./cert-verifier.js?v=7"></script>
-<script defer src="./covenant-ui.js?v=1"></script>
+<script defer src="./covenant-ui.js?v=2"></script>
 <style>
   :root{--so-bg:#161015;--so-card:#23181f;--so-gold:#edb78b;--so-copper:#c29271;--so-line:#634338;--so-cream:#fff2e3;--so-muted:#d9c0ae}
   body{background:radial-gradient(ellipse at 18% 8%,#532934,transparent 48%),radial-gradient(ellipse at 85% 32%,#2f1c29,transparent 45%),var(--so-bg);color:var(--so-cream);min-height:100vh;margin:0}
@@ -106,7 +107,22 @@
   .v-foot{border-top:1px solid #593b32;padding-top:1rem;display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;font-size:.84rem;color:#d6bba6}
   .v-foot a{color:var(--so-gold);text-decoration:none;font-weight:700}
   .v-foot a:hover{text-decoration:underline}
-  @media(max-width:600px){.v-hero{grid-template-columns:1fr}.v-hero-seal{display:none}.so-front{grid-template-columns:minmax(0,1fr) clamp(5.2rem,27vw,7.4rem)}.so-articles{grid-template-columns:1fr}}
+  .v-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#593b32;border:1px solid #593b32;margin-bottom:1.5rem}
+  .v-steps>div{background:#1d141a;padding:.85rem .9rem}
+  .v-steps span{display:block;font:700 .62rem/1.4 var(--mono,monospace);letter-spacing:.1em;color:var(--so-gold);text-transform:uppercase;margin-bottom:.25rem}
+  .v-steps strong{display:block;font:700 .96rem/1.2 var(--serif,Georgia,serif);color:var(--so-cream);margin-bottom:.25rem}
+  .v-steps p{margin:0;font-size:.81rem;line-height:1.45;color:var(--so-muted)}
+  .v-card .v-btn.light{background:#f1dfcb;color:#392820;border-color:#a57c60}
+  .v-card .v-btn.light:hover{background:#e7ccb0}
+  @media(max-width:600px){.v-hero{grid-template-columns:1fr}.v-hero-seal{display:none}.so-front{grid-template-columns:minmax(0,1fr) clamp(5.2rem,27vw,7.4rem)}.so-articles,.v-steps{grid-template-columns:1fr}}
+  @media print{
+    body{background:#fff!important;color:#111!important}
+    .v-nav,.v-panel,.v-steps,.v-actions,.v-pulse,.so-lang-bar,.so-ring,.so-spotlight,.v-foot a{display:none!important}
+    .v-wrap{max-width:100%;padding:0}
+    .v-hero h1,.v-lead,.so-charter,.so-front h2,.so-articles h3,.so-vow,.so-rule,.so-sw{color:#111!important}
+    .v-card,.so-charter,.so-articles>li{box-shadow:none!important;background:#fff!important;border-color:#999!important}
+    .v-card[data-state="valid"] .v-banner{background:#154a2b!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
 </style>
 </head>
 <body>
@@ -145,6 +161,8 @@
       <p id="result-sub" class="v-sub"></p>
       <dl id="result-fields"></dl>
       <div class="v-actions">
+        <button id="btn-copy-proof" type="button" class="v-btn light">Copy Proof Summary</button>
+        <button id="btn-print-proof" type="button" class="v-btn light">Print / Save PDF</button>
         <button id="btn-tamper" type="button" class="v-btn danger" hidden>Simulate Forgery (Alter Score to 100/100)</button>
       </div>
       <p id="rev-status" class="v-meta"></p>
@@ -163,6 +181,24 @@
       <p id="qr-status">Initializing camera…</p>
       <video id="qr-video" playsinline muted></video>
       <button id="btn-stop-qr" type="button" class="v-btn alt">Stop Camera</button>
+    </div>
+  </section>
+
+  <section class="v-steps" aria-label="How buyers verify a used phone in 3 steps">
+    <div>
+      <span>01 / BEFORE YOU PAY M-PESA</span>
+      <strong>Ask for the Silicon Oath Link</strong>
+      <p>Any verified dealer or fundi can scan the phone over OTG in 90 seconds and send you a signed QR or WhatsApp certificate.</p>
+    </div>
+    <div>
+      <span>02 / CHECK THE GREEN SEAL</span>
+      <strong>Confirm Knox, Battery &amp; PayGo</strong>
+      <p>Confirm the green <em>Seal Intact</em> badge, genuine hardware score, battery health, and clean M-KOPA / Watu / MDM lock status.</p>
+    </div>
+    <div>
+      <span>03 / TEST TAMPER-PROOFING</span>
+      <strong>Try “Simulate Forgery”</strong>
+      <p>Tap one button to alter the score — watch the cryptographic seal shatter instantly. Screenshots can be faked; math cannot.</p>
     </div>
   </section>
 

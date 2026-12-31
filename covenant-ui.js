@@ -181,11 +181,99 @@
     });
   }
 
+  // 6. Interactive Nairobi Shop & Dealer ROI Calculator (index.html#shops)
+  function initShopCalculator() {
+    const root = document.getElementById("so-roi-calc");
+    if (!root) return;
+    const slider = document.getElementById("roi-scans");
+    const scansOut = document.getElementById("roi-scans-val");
+    const feeBtns = $all("[data-roi-fee]", root);
+    const costOut = document.getElementById("roi-cost");
+    const profitOut = document.getElementById("roi-profit");
+    const marginOut = document.getElementById("roi-margin");
+    const waLink = document.getElementById("roi-wa-cta");
+    let retailFee = 250;
+    const UNIT_COST = 25;
+    const DAYS = 26;
+
+    const fmt = n => "KSh " + Math.round(n).toLocaleString("en-KE");
+
+    const render = () => {
+      const daily = Number(slider?.value || 15);
+      const monthlyScans = daily * DAYS;
+      const monthlyCost = monthlyScans * UNIT_COST;
+      const monthlyNet = monthlyScans * (retailFee - UNIT_COST);
+      const marginPct = Math.round(((retailFee - UNIT_COST) / retailFee) * 100);
+      if (scansOut) scansOut.textContent = `${daily} phones / day`;
+      if (costOut) costOut.textContent = `${fmt(monthlyCost)} / mo`;
+      if (profitOut) profitOut.textContent = `${fmt(monthlyNet)} / mo`;
+      if (marginOut) marginOut.textContent = `${marginPct}% kept by shop (KSh ${UNIT_COST}/scan)`;
+      if (waLink) {
+        const msg = `Hello Silicon Oath, I run a shop handling ~${daily} phones/day and want a live 2-minute OTG demo & onboarding.`;
+        waLink.href = `https://wa.me/254798489594?text=${encodeURIComponent(msg)}`;
+      }
+    };
+
+    slider?.addEventListener("input", render);
+    feeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        retailFee = Number(btn.dataset.roiFee || 250);
+        feeBtns.forEach(b => {
+          const hit = b === btn;
+          b.classList.toggle("is-active", hit);
+          b.setAttribute("aria-pressed", hit ? "true" : "false");
+        });
+        render();
+      });
+    });
+    render();
+  }
+
+  // 7. Verified Dossier Actions on verify.html (Copy Proof Summary + Print/PDF)
+  function initProofActions() {
+    const copyBtn = document.getElementById("btn-copy-proof");
+    const printBtn = document.getElementById("btn-print-proof");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        const badge = document.getElementById("result-badge")?.textContent?.trim() || "";
+        const title = document.getElementById("result-title")?.textContent?.trim() || "";
+        const rows = $all("#result-fields > div").map(d => {
+          const k = d.querySelector("dt")?.textContent?.trim() || "";
+          const v = d.querySelector("dd")?.textContent?.trim() || "";
+          return `• ${k}: ${v}`;
+        });
+        const rev = document.getElementById("rev-status")?.textContent?.trim() || "";
+        const summary = [
+          "SILICON OATH // VERIFIED HARDWARE PROOF",
+          badge,
+          title,
+          ...rows,
+          rev,
+          `Verify independently: ${location.href}`,
+        ].filter(Boolean).join("\n");
+        const prev = copyBtn.textContent;
+        try {
+          await navigator.clipboard.writeText(summary);
+          copyBtn.textContent = "Copied Summary ✓";
+          setTimeout(() => { copyBtn.textContent = prev; }, 2200);
+        } catch {
+          copyBtn.textContent = "Use Select & Copy";
+          setTimeout(() => { copyBtn.textContent = prev; }, 2200);
+        }
+      });
+    }
+    if (printBtn) {
+      printBtn.addEventListener("click", () => window.print());
+    }
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
     hydrateRegistryHeartbeat();
     initCovenantLang();
     initSealSpotlight();
     initSealTilt();
     initQrScanner();
+    initShopCalculator();
+    initProofActions();
   });
 })();

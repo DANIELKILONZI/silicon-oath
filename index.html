@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="https://danielkilonzi.github.io/silicon-oath/covenant-share.jpg">
 <meta name="twitter:image:alt" content="Silicon Oath’s red wax Covenant seal beside the words: When a device fails, the facts should travel.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23191922%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22none%22%20stroke%3D%22%23efbb88%22%2F%3E%3Cpath%20d%3D%22M32%2011%2053%2032%2032%2053%2011%2032Z%20M20%2027v13h8l4%204%204-4h8V27h-8l-4%204-4-4z%20M32%2031v13%22%20fill%3D%22none%22%20stroke%3D%22%23efbb88%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fsvg%3E">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#15161b">
 <title>Silicon Oath | Offline iPhone &amp; Android Diagnostics · Signed Hardware Proof</title>
 <meta name="google-site-verification" content="tzxAqyeClG9uImxL9-nxcNpntUaUyYHo9AYm-GWuFsY">
@@ -31,7 +32,7 @@
   "@id": "https://danielkilonzi.github.io/silicon-oath/#organization",
   "name": "Silicon Oath",
   "url": "https://danielkilonzi.github.io/silicon-oath/",
-  "description": "Silicon Oath runs offline Android diagnostics and creates signed inspection records that distinguish observed behavior from diagnostic conclusions.",
+  "description": "Silicon Oath runs 100% offline pocket diagnostics across Apple iPhone and Android handsets and creates cryptographically signed hardware proof certificates.",
   "logo": "https://danielkilonzi.github.io/silicon-oath/covenant-wax-seal.webp",
   "founder": {
     "@type": "Person",
@@ -47,7 +48,7 @@
 </script>
 <link rel="stylesheet" href="./style.css?v=wax-frontispiece">
 <script defer src="./signature-exhibit.js"></script>
-<script defer src="./covenant-ui.js?v=1"></script>
+<script defer src="./covenant-ui.js?v=2"></script>
 <style>
 .seal-case{--clay:#edb78b;--folio:#fbefde;--desk:#271c23;--ink2:#392820;background:radial-gradient(ellipse at 19% 28%,#4b2b34,transparent 55%),var(--desk);color:#fae8d5;border-block:1px solid #936250;padding:clamp(2.25rem,6vw,6rem) 0}
 .seal-case-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,6vw,5.2rem);align-items:center}
@@ -116,11 +117,41 @@
 [data-lang-mode="en"] .spec-sw{display:none}
 [data-lang-mode="sw"] .vow,[data-lang-mode="sw"] .practice{display:none}
 [data-lang-mode="sw"] .spec-sw{border-top:0;padding-top:0;font-style:normal;color:#f5eae0;font-size:.94rem}
+
+/* Interactive Nairobi Shop & Dealer ROI Band */
+.so-shops{background:radial-gradient(ellipse at 82% 18%,#4b2732,transparent 52%),#1b1318;color:#fae8d5;border-block:1px solid #754e41;padding:clamp(2.2rem,5.5vw,4.8rem) 0}
+.so-shops-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.so-shops-kicker{font:700 .68rem/1.4 var(--mono);letter-spacing:.11em;color:#edb78b;text-transform:uppercase;margin:0 0 .5rem}
+.so-shops h2{font:700 clamp(2rem,5vw,3.5rem)/1.02 var(--serif);color:#fff2e3;letter-spacing:-.04em;margin:0 0 .8rem}
+.so-shops-lead{color:#e6cdb9;font-size:1rem;line-height:1.55;margin:0 0 .9rem;max-width:46ch}
+.so-shops-bullets{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.so-shops-bullets li{padding-left:1rem;border-left:2px solid #edb78b;color:#f3d8c3;font-size:.9rem;line-height:1.45}
+.so-roi-card{border:1px solid #c29271;background:#fbefde;color:#392820;box-shadow:8px 8px 0 #100b0e}
+.so-roi-tab{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.72rem 1rem;background:#40262c;color:#ffddbd;border-bottom:1px solid #c29271;font:750 .66rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.so-roi-body{padding:clamp(1rem,2.6vw,1.45rem)}
+.so-roi-row{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.4rem}
+.so-roi-row label{font:700 .72rem/1.3 var(--mono);letter-spacing:.08em;color:#604637;text-transform:uppercase}
+.so-roi-row strong{font:700 1.05rem/1 var(--serif);color:#271c23}
+.so-roi-body input[type="range"]{width:100%;accent-color:#6b343b;cursor:pointer;margin:0 0 1rem}
+.so-fee-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:.35rem 0 1rem}
+.so-fee-pills button{min-height:38px;border:1px solid #b58d70;background:#f2e0cb;color:#4a3326;font:700 .74rem/1 var(--mono);cursor:pointer}
+.so-fee-pills button.is-active{background:#512d31;color:#fff0dd;border-color:#512d31}
+.so-roi-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-bottom:.9rem}
+.so-roi-metric{border:1px solid #d5bda6;background:#fff8ed;padding:.7rem .75rem}
+.so-roi-metric small{display:block;font:700 .6rem/1.3 var(--mono);letter-spacing:.07em;color:#6c4f3e;text-transform:uppercase;margin-bottom:.25rem}
+.so-roi-metric b{display:block;font:700 clamp(1.1rem,3vw,1.4rem)/1.1 var(--serif);color:#1d4e2f}
+.so-roi-metric.cost b{color:#512d31}
+.so-roi-metric span{display:block;font-size:.72rem;color:#6c4f3e;margin-top:.2rem}
+.so-roi-save{border-left:3px solid #9b5539;background:#f1dac1;padding:.6rem .75rem;font-size:.82rem;line-height:1.45;margin:0 0 .95rem}
+.so-roi-wa{display:block;text-align:center;text-decoration:none;padding:.82rem 1rem;background:#1b5e36;color:#f3fff7;border:1px solid #134427;font:700 .78rem/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.so-roi-wa:hover{background:#154a2b}
+@media(max-width:800px){.so-shops-grid{grid-template-columns:1fr}}
+@media(max-width:440px){.so-roi-metrics{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast wrap"><a class="mark" href="#main"><span aria-hidden="true">◈</span><strong>SILICON<br>OATH</strong></a><span class="origin">DEVICE EVIDENCE<br>NAIROBI &amp; THIKA · KE</span><nav aria-label="Main"><a href="#covenant">The Covenant</a><a href="#platforms">Capabilities</a><a href="./verify.html">Verify</a><a class="navpilot" href="#pilot">Pilot <svg class="ui-arrow" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav></header>
+<header class="mast wrap"><a class="mark" href="#main"><span aria-hidden="true">◈</span><strong>SILICON<br>OATH</strong></a><span class="origin">DEVICE EVIDENCE<br>NAIROBI &amp; THIKA · KE</span><nav aria-label="Main"><a href="#covenant">The Covenant</a><a href="#shops">For Shops</a><a href="./verify.html">Verify</a><a class="navpilot" href="#pilot">Pilot <svg class="ui-arrow" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav></header>
 <main id="main">
 <section class="witness-hero" aria-labelledby="title">
 <div class="wrap">
@@ -323,6 +354,52 @@
   <p class="architecture-note">Deployed today: offline inspections and signed findings. Broader clearing and settlement workflows are in development.</p>
   <p><a href="./device-evidence.html#trade-in-handoff">Trade-in teams: see the finding behind a changed offer.</a></p>
 </div></section>
+<section class="so-shops" id="shops" aria-labelledby="shops-title">
+  <div class="wrap so-shops-grid">
+    <div>
+      <p class="so-shops-kicker">FOR EX-UK DEALERS, TRADE-IN COUNTERS &amp; REPAIR SHOPS</p>
+      <h2 id="shops-title">Turn trust into<br>daily cashflow.</h2>
+      <p class="so-shops-lead">Stop losing KSh 25,000+ on hidden M-KOPA locks, boosted iPhone batteries, or swapped screens. Run Silicon Oath straight from your Android phone over OTG — no laptop, no monthly server subscription.</p>
+      <ul class="so-shops-bullets">
+        <li><strong>Pay-as-you-go on M-Pesa:</strong> KSh 25 per certified scan (instant top-up packs up to KSh 2,000).</li>
+        <li><strong>High-margin retail rail:</strong> Issue walk-in Pre-Purchase Certificates for KSh 200–500 and keep 85%–95% of every shilling.</li>
+        <li><strong>Instant WhatsApp proof:</strong> Every buyer can tap your link on their own phone and verify the Red Wax Seal in 1 second.</li>
+      </ul>
+    </div>
+    <div id="so-roi-calc" class="so-roi-card" aria-label="Interactive shop ROI calculator">
+      <div class="so-roi-tab"><span>SHOP ECONOMICS ESTIMATOR</span><span>KSH 25 / SCAN</span></div>
+      <div class="so-roi-body">
+        <div class="so-roi-row">
+          <label for="roi-scans">Phones checked per day</label>
+          <strong id="roi-scans-val">15 phones / day</strong>
+        </div>
+        <input id="roi-scans" type="range" min="5" max="50" step="1" value="15">
+        <div class="so-roi-row" style="margin-bottom:.2rem">
+          <label>Walk-in certificate fee you charge</label>
+        </div>
+        <div class="so-fee-pills" role="group" aria-label="Retail certificate price">
+          <button type="button" data-roi-fee="200">KSh 200</button>
+          <button type="button" data-roi-fee="250" class="is-active" aria-pressed="true">KSh 250</button>
+          <button type="button" data-roi-fee="500">KSh 500</button>
+        </div>
+        <div class="so-roi-metrics">
+          <div class="so-roi-metric">
+            <small>Est. Shop Net Profit</small>
+            <b id="roi-profit">KSh 87,750 / mo</b>
+            <span id="roi-margin">90% kept by shop (KSh 25/scan)</span>
+          </div>
+          <div class="so-roi-metric cost">
+            <small>Silicon Oath Credits</small>
+            <b id="roi-cost">KSh 9,750 / mo</b>
+            <span>26 working days · M-Pesa pay-as-you-go</span>
+          </div>
+        </div>
+        <p class="so-roi-save"><strong>Trade-in bonus:</strong> Catching just <em>one</em> hidden PayGo/M-KOPA lock or fake screen worth KSh 25,000 pays for <strong>1,000 Silicon Oath scans</strong> on the spot.</p>
+        <a id="roi-wa-cta" class="so-roi-wa" href="https://wa.me/254798489594?text=Hello%20Silicon%20Oath%2C%20I%20run%20a%20shop%20handling%20~15%20phones%2Fday%20and%20want%20a%20live%202-minute%20OTG%20demo%20%26%20onboarding." target="_blank" rel="noopener">Book a Live 2-Min Demo in Your Shop (WhatsApp) →</a>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="pilot" id="pilot" aria-labelledby="pilot-heading">
   <div class="wrap pilot-grid">
     <div>

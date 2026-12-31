@@ -1,0 +1,18 @@
+{
+  "name": "Silicon Oath — Hardware Proof & Covenant",
+  "short_name": "Silicon Oath",
+  "description": "Offline iPhone & Android hardware diagnostics, anti-scam certificate verification, and The Practitioner's Covenant.",
+  "start_url": "./verify.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#161015",
+  "theme_color": "#161015",
+  "icons": [
+    {
+      "src": "./covenant-wax-seal.webp",
+      "sizes": "530x530",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
