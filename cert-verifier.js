@@ -312,7 +312,7 @@
     if (hashMatch) {
       txt = hashMatch[1];
     } else {
-      const m = txt.match(/(SO-CERT\|v[23]\|[^\r\n"'<>`]+)/);
+      const m = txt.match(/(SO-CERT\|v[23]\|[^\r\n`]+)/);
       if (m) txt = m[1].trim();
     }
     txt = txt.replace(/^[`"']+|[`"']+$/g, "");
