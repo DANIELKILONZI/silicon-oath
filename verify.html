@@ -4,87 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Verify any Silicon Oath 360° Hardware Certificate locally in your browser using Ed25519 &amp; Android Hardware TEE cryptography. Zero tracking, 0% customer data access.">
-<meta property="og:title" content="Silicon Oath | Live Cryptographic Certificate Verifier">
+<meta property="og:title" content="Silicon Oath | Live Cryptographic Certificate Verifier &amp; Covenant">
 <meta property="og:description" content="Scan or paste any Silicon Oath 360° Anti-Scam Certificate (SO-CERT v3) to verify authenticity, hardware DNA, battery truth, and M-KOPA/Knox status in 1 second.">
 <meta property="og:image" content="https://danielkilonzi.github.io/silicon-oath/covenant-share.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23191922%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22none%22%20stroke%3D%22%23efbb88%22%2F%3E%3Cpath%20d%3D%22M32%2011%2053%2032%2032%2053%2011%2032Z%20M20%2027v13h8l4%204%204-4h8V27h-8l4%204-4-4z%20M32%2031v13%22%20fill%3D%22none%22%20stroke%3D%22%23efbb88%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fsvg%3E">
 <meta name="theme-color" content="#15161b">
-<title>Silicon Oath | Verify Hardware Certificate</title>
+<title>Silicon Oath | Verify Hardware Certificate &amp; The Covenant</title>
 <link rel="stylesheet" href="./style.css?v=wax-frontispiece">
 <script defer src="./cert-verifier.js?v=7"></script>
+<script defer src="./covenant-ui.js?v=1"></script>
 <style>
-  body{background:radial-gradient(ellipse at 18% 12%,#4b2b34,transparent 52%),#1b1419;color:#fae8d5;min-height:100vh;margin:0}
-  .v-wrap{max-width:760px;margin:0 auto;padding:clamp(1.2rem,4vw,2.6rem) 1rem 3.5rem}
-  .v-head{display:flex;align-items:center;gap:.9rem;margin-bottom:1.4rem;flex-wrap:wrap}
-  .v-head img{width:54px;height:54px;border-radius:50%;border:1px solid #c29271;object-fit:cover}
-  .v-eyebrow{font:700 .7rem/1.3 var(--mono,monospace);letter-spacing:.12em;color:#edb78b;text-transform:uppercase;margin:0}
-  .v-head h1{font:700 clamp(1.6rem,5vw,2.4rem)/1.05 var(--serif,Georgia,serif);color:#fff1e2;margin:.15rem 0 0}
-  .v-lead{color:#e6cdb9;font-size:.98rem;line-height:1.5;margin:0 0 1.25rem}
-  .v-panel{background:#271c23;border:1px solid #936250;padding:1rem;box-shadow:6px 6px 0 #120d11;margin-bottom:1.25rem}
-  .v-panel label{display:block;font:700 .72rem/1.4 var(--mono,monospace);letter-spacing:.09em;color:#edb78b;text-transform:uppercase;margin-bottom:.45rem}
-  .v-panel textarea{width:100%;box-sizing:border-box;min-height:84px;background:#161015;color:#fff2e3;border:1px solid #754e41;padding:.65rem;font:500 .8rem/1.45 var(--mono,monospace);resize:vertical}
-  .v-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.75rem}
-  .v-btn{cursor:pointer;border:1px solid #c29271;background:#56333a;color:#fff2e3;font:700 .78rem/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;padding:.72rem 1rem}
-  .v-btn:hover{background:#6d4049}
-  .v-btn.alt{background:transparent;color:#ebd3c1;border-color:#754e41}
-  .v-btn.danger{background:#5a1e1e;border-color:#e07a5f;color:#ffded6}
-  .v-card{border:1px solid #c29271;background:#fbefde;color:#392820;box-shadow:7px 8px 0 #120d11;margin-bottom:1.4rem;overflow:hidden}
-  .v-card[data-state="valid"] .v-banner{background:#184a2c;color:#e7ffef}
+  :root{--so-bg:#161015;--so-card:#23181f;--so-gold:#edb78b;--so-copper:#c29271;--so-line:#634338;--so-cream:#fff2e3;--so-muted:#d9c0ae}
+  body{background:radial-gradient(ellipse at 18% 8%,#532934,transparent 48%),radial-gradient(ellipse at 85% 32%,#2f1c29,transparent 45%),var(--so-bg);color:var(--so-cream);min-height:100vh;margin:0}
+  .v-nav{border-bottom:1px solid #4d322b;background:#161015cc;backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+  .v-nav-in{max-width:860px;margin:0 auto;padding:.72rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+  .v-brand{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--so-cream);font:800 .78rem/1.15 var(--mono,monospace);letter-spacing:.12em}
+  .v-brand img{width:28px;height:28px;border-radius:50%;border:1px solid var(--so-copper);object-fit:cover}
+  .v-links{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;font:700 .74rem/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase}
+  .v-links a{color:var(--so-muted);text-decoration:none}
+  .v-links a:hover{color:var(--so-gold)}
+  .v-wrap{max-width:860px;margin:0 auto;padding:clamp(1.2rem,4vw,2.6rem) 1rem 3.5rem}
+  .v-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 1.4rem;align-items:center;margin-bottom:1.25rem}
+  .v-eyebrow{font:700 .68rem/1.3 var(--mono,monospace);letter-spacing:.12em;color:var(--so-gold);text-transform:uppercase;margin:0}
+  .v-hero h1{font:700 clamp(1.75rem,5.5vw,2.7rem)/1.02 var(--serif,Georgia,serif);color:var(--so-cream);margin:.25rem 0 .45rem;letter-spacing:-.03em}
+  .v-lead{color:var(--so-muted);font-size:.96rem;line-height:1.5;margin:0;max-width:58ch}
+  .v-pulse{display:inline-flex;align-items:center;gap:.45rem;margin-top:.75rem;padding:.35rem .65rem;border:1px solid #6b4c3d;background:#1d1419;font:700 .62rem/1.35 var(--mono,monospace);letter-spacing:.09em;color:#f4cfa9}
+  .v-pulse::before{content:"";width:7px;height:7px;border-radius:50%;background:#48c774;box-shadow:0 0 8px #48c774}
+  .v-pulse[data-state="offline"]::before{background:#edb78b;box-shadow:none}
+  .v-hero-seal{width:clamp(4.4rem,15vw,6.2rem);height:clamp(4.4rem,15vw,6.2rem);border-radius:50%;padding:4px;background:radial-gradient(circle at 30% 25%,#f4c79a,#7d4234 72%,#261316);box-shadow:0 12px 26px #0b0608c0;transition:transform .2s ease}
+  .v-hero-seal img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+  .v-panel{background:var(--so-card);border:1px solid var(--so-line);padding:clamp(.95rem,3vw,1.35rem);box-shadow:6px 6px 0 #0e090c;margin-bottom:1.35rem}
+  .v-panel label{display:block;font:700 .7rem/1.4 var(--mono,monospace);letter-spacing:.1em;color:var(--so-gold);text-transform:uppercase;margin-bottom:.5rem}
+  .v-panel textarea{width:100%;box-sizing:border-box;min-height:88px;background:#130d12;color:var(--so-cream);border:1px solid #754e41;padding:.7rem;font:500 .8rem/1.45 var(--mono,monospace);resize:vertical}
+  .v-panel textarea:focus{outline:2px solid var(--so-gold);outline-offset:1px}
+  .v-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem}
+  .v-btn{cursor:pointer;border:1px solid var(--so-copper);background:linear-gradient(180deg,#6c3941,#4d272e);color:var(--so-cream);font:700 .74rem/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;padding:.76rem 1rem;min-height:42px}
+  .v-btn:hover{filter:brightness(1.12)}
+  .v-btn.alt{background:#181015;color:var(--so-muted);border-color:#754e41}
+  .v-btn.danger{background:#6d1e1e;border-color:#e07a5f;color:#ffded6}
+  .v-qr-box{margin-top:.85rem;border:1px solid #754e41;background:#100a0e;padding:.75rem;text-align:center}
+  .v-qr-box video{width:100%;max-height:260px;object-fit:cover;border:1px solid #593b32;display:block;margin:0 auto .5rem}
+  .v-qr-box p{margin:0 0 .5rem;font:600 .72rem/1.4 var(--mono,monospace);color:var(--so-gold)}
+  .v-card{position:relative;border:1px solid var(--so-copper);background:#fbefde;color:#392820;box-shadow:7px 8px 0 #0e090c;margin-bottom:1.5rem;overflow:hidden}
+  .v-card[data-state="valid"] .v-banner{background:#154a2b;color:#e7ffef}
   .v-card[data-state="warn"] .v-banner{background:#734b12;color:#fff4db}
   .v-card[data-state="invalid"] .v-banner{background:#6d1b1b;color:#ffe6e6}
-  .v-banner{padding:.75rem 1rem;font:750 .76rem/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase}
-  .v-body{padding:1rem 1.1rem}
-  .v-body h2{margin:0 0 .35rem;font:700 clamp(1.2rem,3.5vw,1.55rem)/1.18 var(--serif,Georgia,serif);color:#271c23}
+  .v-banner{padding:.78rem 1rem;font:750 .76rem/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+  .v-body{position:relative;padding:1.05rem 1.15rem}
+  .v-stamp{display:none;float:right;margin:0 0 .6rem .8rem;text-align:center}
+  .v-card[data-state="valid"] .v-stamp{display:block}
+  .v-stamp img{width:64px;height:64px;border-radius:50%;border:2px solid #8c3a2b;box-shadow:0 4px 12px #39282040;display:block;margin:0 auto}
+  .v-stamp span{display:block;margin-top:.2rem;font:800 .52rem/1.2 var(--mono,monospace);letter-spacing:.09em;color:#154a2b;text-transform:uppercase}
+  .v-broken{display:none;float:right;margin:0 0 .6rem .8rem;padding:.35rem .55rem;border:2px solid #9b2226;color:#9b2226;font:800 .64rem/1.2 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;transform:rotate(-5deg)}
+  .v-card[data-state="invalid"] .v-broken{display:inline-block}
+  .v-body h2{margin:0 0 .35rem;font:700 clamp(1.22rem,3.6vw,1.6rem)/1.18 var(--serif,Georgia,serif);color:#271c23}
   .v-sub{margin:0 0 .9rem;font-size:.92rem;color:#583e31;line-height:1.45}
-  .v-body dl{margin:0 0 .9rem;border-top:1px solid #d5bda6}
-  .v-body dl>div{display:grid;grid-template-columns:minmax(7.5rem,.85fr) minmax(0,1.25fr);gap:.5rem;padding:.52rem .4rem;border-bottom:1px solid #d5bda6}
+  .v-body dl{margin:0 0 .9rem;border-top:1px solid #d5bda6;clear:both}
+  .v-body dl>div{display:grid;grid-template-columns:minmax(7.5rem,.85fr) minmax(0,1.25fr);gap:.5rem;padding:.54rem .4rem;border-bottom:1px solid #d5bda6}
   .v-body dt{font-weight:700;color:#604637;font-size:.84rem}
   .v-body dd{margin:0;font-weight:700;color:#271c23;font-size:.88rem;overflow-wrap:anywhere;font-family:var(--mono,monospace)}
-  .v-meta{font:600 .72rem/1.45 var(--mono,monospace);color:#755745;margin-top:.5rem}
-  .v-cov{background:#21171e;border:1px solid #936250;box-shadow:6px 6px 0 #120d11;padding:clamp(1.1rem,3.5vw,1.8rem);margin:1.6rem 0 1.8rem}
-  .v-cov-reg{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;border-bottom:1px solid #593b32;padding-bottom:.55rem;margin-bottom:1rem;font:700 .66rem/1.4 var(--mono,monospace);letter-spacing:.11em;color:#edb78b;text-transform:uppercase}
-  .v-cov-front{display:grid;grid-template-columns:minmax(0,1fr) clamp(5.8rem,26vw,9.4rem);gap:clamp(.85rem,3vw,1.6rem);align-items:center;margin-bottom:1rem}
-  .v-cov-pre{font:700 .68rem/1.4 var(--mono,monospace);letter-spacing:.1em;color:#edb78b;text-transform:uppercase;margin:0 0 .35rem}
-  .v-cov-front h2{font:700 clamp(1.85rem,6vw,2.75rem)/1 var(--serif,Georgia,serif);color:#fff1e2;margin:0 0 .45rem;letter-spacing:-.03em}
-  .v-cov-motto{font:italic 1rem/1.35 var(--serif,Georgia,serif);color:#f3d6bf;margin:0}
-  .v-cov-seal{margin:0;padding:.35rem;border:1px solid #7c5448;border-radius:49% 49% .25rem .25rem;background:#151114;box-shadow:0 12px 24px #0e080ba0;text-align:center}
-  .v-cov-seal img{display:block;width:100%;height:auto;border-radius:48% 48% 18% 18%}
-  .v-cov-seal figcaption{padding:.35rem 0 .1rem;color:#eac3a3;font:700 .52rem/1.25 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase}
-  .v-cov-premise{color:#e6cdb9;font-size:.94rem;line-height:1.5;margin:0 0 .5rem}
-  .v-cov-decl{font:700 .88rem/1.45 var(--serif,Georgia,serif);color:#fff1e2;margin:0 0 1.1rem;padding-bottom:.9rem;border-bottom:1px solid #593b32}
-  .v-cov-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#593b32;border:1px solid #593b32}
-  .v-cov-list>li{background:#1b1318;padding:.85rem .9rem}
-  .v-cov-list>li:last-child{grid-column:1/-1;background:#261a21}
-  .v-cov-id{display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap;font:700 .62rem/1.4 var(--mono,monospace);letter-spacing:.09em;color:#edb78b;margin-bottom:.3rem}
-  .v-cov-list h3{font:700 1.06rem/1.15 var(--serif,Georgia,serif);color:#fff1e2;margin:0 0 .32rem}
-  .v-cov-vow{margin:0 0 .18rem;color:#fae8d5;font-size:.88rem;line-height:1.4}
-  .v-cov-rule{margin:0;color:#cbb2a0;font-size:.8rem;line-height:1.4}
-  .v-cov-end{margin-top:1.1rem;padding-top:1rem;border-top:1px solid #593b32;text-align:center}
-  .v-cov-end p{font:700 1.15rem/1.25 var(--serif,Georgia,serif);color:#fff1e2;margin:0 0 .35rem}
-  .v-cov-end em{color:#edb78b;font-style:italic}
-  .v-cov-end small{display:block;color:#bfa695;font-size:.76rem;line-height:1.4}
-  @media(max-width:580px){.v-cov-list{grid-template-columns:1fr}}
+  .v-meta{font:600 .72rem/1.45 var(--mono,monospace);color:#755745;margin-top:.55rem}
+
+  /* Interactive Bilingual Covenant & Seal Charter */
+  .so-charter{background:linear-gradient(165deg,#281a22 0%,#1a1217 65%,#22161c 100%);border:1px solid #936250;box-shadow:8px 8px 0 #0e090c;padding:clamp(1.15rem,4vw,2.1rem);margin:1.8rem 0 2rem}
+  .so-charter-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;border-bottom:1px solid #5c3e34;padding-bottom:.65rem;margin-bottom:1.1rem}
+  .so-charter-reg{font:700 .66rem/1.4 var(--mono,monospace);letter-spacing:.11em;color:var(--so-gold);text-transform:uppercase}
+  .so-lang-bar{display:inline-flex;border:1px solid #754e41;background:#140e12}
+  .so-lang-bar button{border:0;background:transparent;color:var(--so-muted);font:700 .64rem/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;padding:.45rem .62rem;cursor:pointer}
+  .so-lang-bar button.is-active{background:#66373f;color:#fff2e3}
+  .so-front{display:grid;grid-template-columns:minmax(0,1fr) clamp(7.2rem,28vw,11.5rem);gap:clamp(.9rem,3.5vw,2rem);align-items:center;margin-bottom:1rem}
+  .so-front-pre{font:700 .68rem/1.4 var(--mono,monospace);letter-spacing:.1em;color:var(--so-gold);text-transform:uppercase;margin:0 0 .35rem}
+  .so-front h2{font:700 clamp(2rem,6.5vw,3.2rem)/.98 var(--serif,Georgia,serif);color:var(--so-cream);margin:0 0 .45rem;letter-spacing:-.04em}
+  .so-front-motto{font:italic 1.05rem/1.35 var(--serif,Georgia,serif);color:#f3d6bf;margin:0 0 .7rem}
+  .so-front-premise{color:#e6cdb9;font-size:.93rem;line-height:1.5;margin:0}
+  .so-seal-stage{margin:0;padding:.42rem;border:1px solid #8a5c4c;border-radius:49% 49% .3rem .3rem;background:radial-gradient(circle at 50% 42%,#3a1d24,#140f12 72%);box-shadow:0 16px 32px #090507c0,inset 0 0 24px #edb78b18;text-align:center;transition:transform .2s ease}
+  .so-seal-stage img{display:block;width:100%;height:auto;border-radius:48% 48% 18% 18%}
+  .so-seal-stage figcaption{padding:.4rem 0 .12rem;color:#eac3a3;font:700 .54rem/1.25 var(--mono,monospace);letter-spacing:.09em;text-transform:uppercase}
+  .so-ring{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;margin:.95rem 0 .7rem}
+  .so-ring button{min-height:38px;border:1px solid #6b493d;background:#161014;color:#e8c7aa;font:700 .78rem/1 var(--serif,Georgia,serif);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  .so-ring button.is-active,.so-ring button:hover{background:#66373f;border-color:var(--so-gold);color:#fff4e6}
+  .so-spotlight{border-left:3px solid var(--so-gold);background:#150f13;padding:.65rem .8rem;margin-bottom:1rem;font-size:.82rem;line-height:1.45}
+  .so-spotlight strong{display:block;font:700 .66rem/1.4 var(--mono,monospace);letter-spacing:.09em;color:var(--so-gold);margin-bottom:.18rem}
+  .so-spotlight span{color:#e6d0be}
+  .so-articles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#593b32;border:1px solid #593b32}
+  .so-articles>li{background:#1b1318;padding:.9rem .95rem;cursor:pointer;transition:background .15s}
+  .so-articles>li:last-child{grid-column:1/-1;background:#261a21}
+  .so-articles>li.is-spotlit{background:#332128;box-shadow:inset 3px 0 var(--so-gold)}
+  .so-art-id{display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap;font:700 .62rem/1.4 var(--mono,monospace);letter-spacing:.09em;color:var(--so-gold);margin-bottom:.3rem}
+  .so-articles h3{font:700 1.08rem/1.15 var(--serif,Georgia,serif);color:var(--so-cream);margin:0 0 .32rem}
+  .so-vow{margin:0 0 .18rem;color:#fae8d5;font-size:.89rem;line-height:1.4}
+  .so-rule{margin:0 0 .3rem;color:#cbb2a0;font-size:.8rem;line-height:1.4}
+  .so-sw{margin:.32rem 0 0;padding-top:.32rem;border-top:1px dashed #4f352d;color:#f3cfa6;font-size:.81rem;line-height:1.42;font-style:italic}
+  .so-proof-tag{display:inline-block;margin-top:.42rem;padding:.18rem .45rem;border:1px solid #5f4237;background:#140e12;color:#d6b79f;font:600 .6rem/1.35 var(--mono,monospace);letter-spacing:.04em}
+  [data-lang-mode="en"] .so-sw{display:none}
+  [data-lang-mode="sw"] .so-vow,[data-lang-mode="sw"] .so-rule{display:none}
+  [data-lang-mode="sw"] .so-sw{border-top:0;padding-top:0;font-style:normal;color:#fae8d5;font-size:.88rem}
+  .so-charter-end{margin-top:1.15rem;padding-top:1rem;border-top:1px solid #593b32;text-align:center}
+  .so-charter-end p{font:700 1.2rem/1.25 var(--serif,Georgia,serif);color:var(--so-cream);margin:0 0 .35rem}
+  .so-charter-end em{color:var(--so-gold);font-style:italic}
+  .so-charter-end small{display:block;color:#bfa695;font-size:.76rem;line-height:1.45}
   .v-foot{border-top:1px solid #593b32;padding-top:1rem;display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;font-size:.84rem;color:#d6bba6}
-  .v-foot a{color:#edb78b;text-decoration:none;font-weight:700}
+  .v-foot a{color:var(--so-gold);text-decoration:none;font-weight:700}
   .v-foot a:hover{text-decoration:underline}
+  @media(max-width:600px){.v-hero{grid-template-columns:1fr}.v-hero-seal{display:none}.so-front{grid-template-columns:minmax(0,1fr) clamp(5.2rem,27vw,7.4rem)}.so-articles{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<nav class="v-nav" aria-label="Primary">
+  <div class="v-nav-in">
+    <a class="v-brand" href="./"><img src="./covenant-wax-seal.webp" alt=""><span>SILICON OATH</span></a>
+    <div class="v-links">
+      <a href="./">Home</a>
+      <a href="#covenant">The Covenant</a>
+      <a href="https://wa.me/254798489594?text=Hello%20Silicon%20Oath%2C%20I%20want%20to%20verify%20or%20certify%20a%20phone" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</nav>
+
 <main class="v-wrap">
-  <header class="v-head">
-    <a href="./" aria-label="Silicon Oath Home"><img src="./covenant-wax-seal.webp" alt="Silicon Oath Seal"></a>
+  <header class="v-hero">
     <div>
       <p class="v-eyebrow">Silicon Oath // Independent Cryptographic Registry</p>
       <h1>Verify Hardware Certificate</h1>
+      <p class="v-lead">
+        Every Silicon Oath 360° Anti-Scam Certificate (<strong>SO-CERT v3</strong>) is asymmetrically signed against our cold Ed25519 Root Authority. Verification runs <strong>100% inside your browser</strong> — zero personal data leaves your device (Kenya ODPC Act 2019 §41).
+      </p>
+      <div class="v-pulse" data-so-registry>CHECKING LIVE FLEET REGISTRY…</div>
+    </div>
+    <div class="v-hero-seal" data-seal-tilt aria-hidden="true">
+      <img src="./covenant-wax-seal.webp" width="120" height="120" alt="">
     </div>
   </header>
-
-  <p class="v-lead">
-    Every Silicon Oath 360° Anti-Scam Certificate (<strong>SO-CERT v3</strong>) is asymmetrically signed against our cold Ed25519 Root Authority. Verification runs <strong>100% inside your browser</strong> — zero personal data leaves your device (Kenya ODPC Act 2019 §41).
-  </p>
 
   <section id="result-card" class="v-card" hidden>
     <div id="result-badge" class="v-banner">CHECKING...</div>
     <div class="v-body">
+      <div class="v-stamp" aria-hidden="true"><img src="./covenant-wax-seal.webp" alt=""><span>Seal Intact</span></div>
+      <div class="v-broken" aria-hidden="true">Seal Broken</div>
       <h2 id="result-title"></h2>
       <p id="result-sub" class="v-sub"></p>
       <dl id="result-fields"></dl>
@@ -96,77 +152,117 @@
   </section>
 
   <section class="v-panel">
-    <label for="token-input">Paste Certificate Token or Verification Link (SO-CERT|v3|...)</label>
-    <textarea id="token-input" placeholder="Paste SO-CERT|v3|... token or scanned URL here..."></textarea>
+    <label for="token-input">Paste Certificate Token, WhatsApp Report, or Verification Link</label>
+    <textarea id="token-input" placeholder="Paste SO-CERT|v3|... token, full WhatsApp diagnostic report, or scanned link here..."></textarea>
     <div class="v-actions">
       <button id="btn-verify" type="button" class="v-btn">Verify Cryptographic Signature</button>
+      <button id="btn-scan-qr" type="button" class="v-btn alt" hidden>Scan QR with Camera</button>
       <button id="btn-clear" type="button" class="v-btn alt">Clear</button>
+    </div>
+    <div id="qr-scanner-box" class="v-qr-box" hidden>
+      <p id="qr-status">Initializing camera…</p>
+      <video id="qr-video" playsinline muted></video>
+      <button id="btn-stop-qr" type="button" class="v-btn alt">Stop Camera</button>
     </div>
   </section>
 
-  <section id="covenant" class="v-cov" aria-labelledby="covenant-title">
-    <div class="v-cov-reg">
-      <span>SILICON OATH</span>
-      <span>THE PRACTITIONER’S COVENANT · ARTICLES I–VII</span>
-    </div>
-    <div class="v-cov-front">
-      <div>
-        <p class="v-cov-pre">To be held before the work begins</p>
-        <h2 id="covenant-title">The Covenant</h2>
-        <p class="v-cov-motto">A steady hand. A faithful record.</p>
+  <section id="covenant" class="so-charter" data-cov-root data-lang-mode="both" aria-labelledby="covenant-title">
+    <div class="so-charter-top">
+      <span class="so-charter-reg">The Practitioner’s Covenant · Articles I–VII</span>
+      <div class="so-lang-bar" role="group" aria-label="Covenant language">
+        <button type="button" data-cov-lang="en">EN</button>
+        <button type="button" data-cov-lang="sw">Kiswahili</button>
+        <button type="button" data-cov-lang="both" class="is-active">Both</button>
       </div>
-      <figure class="v-cov-seal">
+    </div>
+
+    <div class="so-front">
+      <div>
+        <p class="so-front-pre">To be held before the work begins</p>
+        <h2 id="covenant-title">The Covenant</h2>
+        <p class="so-front-motto">A steady hand. A faithful record.</p>
+        <p class="so-front-premise">Someone trusted us with more than glass. We return their device without taking their privacy, their memories, or their trust. <strong>Before I touch the device, I take this oath.</strong></p>
+      </div>
+      <figure class="so-seal-stage" data-seal-tilt>
         <img src="./covenant-wax-seal.webp" width="530" height="530" loading="lazy" decoding="async" alt="Red wax seal with a gold Silicon Oath monogram and seven Roman numerals.">
         <figcaption>The practitioner’s seal</figcaption>
       </figure>
     </div>
-    <p class="v-cov-premise">Someone trusted us with more than glass. We return their device without taking their privacy, their memories, or their trust.</p>
-    <p class="v-cov-decl">Before I touch the device, I take this oath.</p>
-    <ol class="v-cov-list" aria-label="The seven articles of the Covenant">
-      <li id="article-1">
-        <div class="v-cov-id"><span>ARTICLE I</span><span lang="la">PRIMUM NON NOCERE</span></div>
+
+    <div class="so-ring" role="group" aria-label="Inspect engineering guarantee by article">
+      <button type="button" data-seal-article="I">I</button>
+      <button type="button" data-seal-article="II" class="is-active">II</button>
+      <button type="button" data-seal-article="III">III</button>
+      <button type="button" data-seal-article="IV">IV</button>
+      <button type="button" data-seal-article="V">V</button>
+      <button type="button" data-seal-article="VI">VI</button>
+      <button type="button" data-seal-article="VII">VII</button>
+    </div>
+    <div class="so-spotlight" data-seal-readout aria-live="polite">
+      <strong>ARTICLE II · ACCESS IS NOT PERMISSION</strong>
+      <span>Enforced via anonymous sealed Linux kernel RAM execution (memfd_create) &amp; Kenya ODPC Act 2019 §41 non-custodial hygiene.</span>
+    </div>
+
+    <ol class="so-articles" aria-label="The seven articles of the Covenant">
+      <li id="article-1" data-article-num="I" data-article-title="MEMORY BEFORE MACHINERY" data-article-proof="Read-only diagnostic default — zero destructive writes without explicit owner consent &amp; backup.">
+        <div class="so-art-id"><span>ARTICLE I</span><span lang="la">PRIMUM NON NOCERE</span></div>
         <h3>Memory before machinery</h3>
-        <p class="v-cov-vow">I preserve the life stored here.</p>
-        <p class="v-cov-rule">Consent and backup before any erasure.</p>
+        <p class="so-vow">I preserve the life stored here.</p>
+        <p class="so-rule">Consent and backup before any erasure.</p>
+        <p class="so-sw" lang="sw">Hatufuti picha, namba, wala kumbukumbu zako bila idhini yako ya wazi.</p>
+        <span class="so-proof-tag">READ-ONLY DEFAULT</span>
       </li>
-      <li id="article-2">
-        <div class="v-cov-id"><span>ARTICLE II</span><span lang="la">SANCTUM MEMORIAE</span></div>
+      <li id="article-2" data-article-num="II" data-article-title="ACCESS IS NOT PERMISSION" data-article-proof="Anonymous sealed kernel RAM execution (memfd_create) — never opens Gallery, WhatsApp, SMS, or M-Pesa (ODPC 2019 §41).">
+        <div class="so-art-id"><span>ARTICLE II</span><span lang="la">SANCTUM MEMORIAE</span></div>
         <h3>Access is not permission</h3>
-        <p class="v-cov-vow">I inspect the fault, not a private life.</p>
-        <p class="v-cov-rule">No browsing. No copying. No disclosure.</p>
+        <p class="so-vow">I inspect the fault, not a private life.</p>
+        <p class="so-rule">No browsing. No copying. No disclosure.</p>
+        <p class="so-sw" lang="sw">Hatupekui jumbe, M-Pesa, wala faili zako za siri; kazi hufanyika kwa RAM pekee.</p>
+        <span class="so-proof-tag">SEALED RAM · ODPC §41</span>
       </li>
-      <li id="article-3">
-        <div class="v-cov-id"><span>ARTICLE III</span><span lang="la">FUSUS INVIOLATUS</span></div>
+      <li id="article-3" data-article-num="III" data-article-title="TRUST CANNOT BE UNBLOWN" data-article-proof="Samsung Knox 0x0 invariant &amp; bootloader-unlock firewall — never trips factory security fuses.">
+        <div class="so-art-id"><span>ARTICLE III</span><span lang="la">FUSUS INVIOLATUS</span></div>
         <h3>Trust cannot be unblown</h3>
-        <p class="v-cov-vow">I respect factory fuses and secure boot.</p>
-        <p class="v-cov-rule">No irreversible change by guesswork.</p>
+        <p class="so-vow">I respect factory fuses and secure boot.</p>
+        <p class="so-rule">No irreversible change by guesswork.</p>
+        <p class="so-sw" lang="sw">Hatuharibu ulinzi wa kiwanda (Knox 0x0) wala kufanya mabadiliko yasiyorudishika.</p>
+        <span class="so-proof-tag">KNOX 0x0 INVARIANT</span>
       </li>
-      <li id="article-4">
-        <div class="v-cov-id"><span>ARTICLE IV</span><span lang="la">VENENUM PROHIBITUM</span></div>
+      <li id="article-4" data-article-num="IV" data-article-title="DIAGNOSIS BEFORE THE BLADE" data-article-proof="Ed25519 signed release manifest verifies unmodified diagnostic binaries — unknown is recorded as unknown.">
+        <div class="so-art-id"><span>ARTICLE IV</span><span lang="la">VENENUM PROHIBITUM</span></div>
         <h3>Diagnosis before the blade</h3>
-        <p class="v-cov-vow">I measure before I alter.</p>
-        <p class="v-cov-rule">Unknown is a finding, never a pass.</p>
+        <p class="so-vow">I measure before I alter.</p>
+        <p class="so-rule">Unknown is a finding, never a pass.</p>
+        <p class="so-sw" lang="sw">Tunapima tatizo kwa ushahidi wa kweli kabla ya kufungua au kubadilisha kipuri.</p>
+        <span class="so-proof-tag">SIGNED MANIFEST</span>
       </li>
-      <li id="article-5">
-        <div class="v-cov-id"><span>ARTICLE V</span><span lang="la">LINEA MAGISTRI</span></div>
+      <li id="article-5" data-article-num="V" data-article-title="THE CRAFT MUST OUTLIVE US" data-article-proof="Transparent upfront pricing and open verification — zero hidden fees, zero captive customer lock-in.">
+        <div class="so-art-id"><span>ARTICLE V</span><span lang="la">LINEA MAGISTRI</span></div>
         <h3>The craft must outlive us</h3>
-        <p class="v-cov-vow">I teach the method and name the cost.</p>
-        <p class="v-cov-rule">No hidden charges. No captive customer.</p>
+        <p class="so-vow">I teach the method and name the cost.</p>
+        <p class="so-rule">No hidden charges. No captive customer.</p>
+        <p class="so-sw" lang="sw">Bei ni wazi mapema bila ada za siri; mteja ana uhuru kamili wa kifaa chake.</p>
+        <span class="so-proof-tag">ZERO LOCK-IN</span>
       </li>
-      <li id="article-6">
-        <div class="v-cov-id"><span>ARTICLE VI</span><span lang="la">MANUM PURAM</span></div>
+      <li id="article-6" data-article-num="VI" data-article-title="CLEAN HANDS, CLEAR TITLE" data-article-proof="Hardware Keystore P-256 / HWID station binding plus PayGo (M-KOPA/Watu) &amp; MDM lock detection.">
+        <div class="so-art-id"><span>ARTICLE VI</span><span lang="la">MANUM PURAM</span></div>
         <h3>Clean hands, clear title</h3>
-        <p class="v-cov-vow">I establish consent and lawful custody.</p>
-        <p class="v-cov-rule">Disputed ownership pauses the repair.</p>
+        <p class="so-vow">I establish consent and lawful custody.</p>
+        <p class="so-rule">Disputed ownership pauses the repair.</p>
+        <p class="so-sw" lang="sw">Tunathibitisha umiliki halali na idhini kabla ya huduma yoyote kuanza.</p>
+        <span class="so-proof-tag">PAYGO &amp; CUSTODY CHECK</span>
       </li>
-      <li id="article-7">
-        <div class="v-cov-id"><span>ARTICLE VII</span><span lang="la">SIGILLUM FIDEI</span></div>
+      <li id="article-7" data-article-num="VII" data-article-title="LET THE RECORD SPEAK" data-article-proof="Cold Ed25519 Root Authority + Hardware TEE P-256 signatures verified 100% locally in your browser.">
+        <div class="so-art-id"><span>ARTICLE VII</span><span lang="la">SIGILLUM FIDEI</span></div>
         <h3>Let the record speak</h3>
-        <p class="v-cov-vow">I record what I observed and changed.</p>
-        <p class="v-cov-rule">A signature must never dress up a lie.</p>
+        <p class="so-vow">I record what I observed and changed.</p>
+        <p class="so-rule">A signature must never dress up a lie.</p>
+        <p class="so-sw" lang="sw">Kila hatua inarekodiwa kwa uaminifu na kutiwa muhuri wa kidijitali.</p>
+        <span class="so-proof-tag">ED25519 + TEE P-256 SEAL</span>
       </li>
     </ol>
-    <div class="v-cov-end">
+
+    <div class="so-charter-end">
       <p>Leave the circuit better.<br><em>Leave the person whole.</em></p>
       <small>A practitioner’s pledge bound to every signed record. Not a hardware or regulatory certification.</small>
     </div>
@@ -174,13 +270,13 @@
 
   <footer class="v-foot">
     <div>
-      <strong>Silicon Oath Limited</strong> · Nairobi, Kenya<br>
+      <strong>Silicon Oath Limited</strong> · Nairobi &amp; Thika, Kenya<br>
       0% Customer Data Loss · Samsung Knox 0x0 Safe · Anti-Scam Hardware Truth
     </div>
     <div>
       <a href="./">← Silicon Oath Home</a> ·
       <a href="#covenant">The Covenant</a> ·
-      <a href="https://wa.me/254798489594?text=Hello%20Silicon%20Oath%2C%20I%20want%20to%20verify%20or%20certify%20a%20phone" target="_blank" rel="noopener">WhatsApp Support (+254 798 489 594)</a>
+      <a href="https://wa.me/254798489594?text=Hello%20Silicon%20Oath%2C%20I%20want%20to%20verify%20or%20certify%20a%20phone" target="_blank" rel="noopener">WhatsApp (+254 798 489 594)</a>
     </div>
   </footer>
 </main>

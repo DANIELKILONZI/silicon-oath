@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Silicon Oath runs offline diagnostics on supported Android handsets and creates signed inspection records for repair, trade-in, device finance, and claims.">
+<meta name="description" content="Silicon Oath runs 100% offline pocket diagnostics across Apple iPhone and Android handsets, minting cryptographically signed anti-scam certificates with 0% customer data access.">
 <meta property="og:title" content="Silicon Oath | When a device fails, the facts should travel">
-<meta property="og:description" content="Silicon Oath runs offline diagnostics on supported Android handsets and creates signed inspection records for repair, trade-in, device finance, and claims.">
+<meta property="og:description" content="Pocket hardware diagnostics &amp; unforgeable Ed25519 certificates across iPhone and Android — Samsung Knox 0x0 safe, M-KOPA/PayGo detection, 0% customer data access.">
 <link rel="canonical" href="https://danielkilonzi.github.io/silicon-oath/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Silicon Oath">
@@ -22,7 +22,7 @@
 <meta name="twitter:image:alt" content="Silicon Oath’s red wax Covenant seal beside the words: When a device fails, the facts should travel.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23191922%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22none%22%20stroke%3D%22%23efbb88%22%2F%3E%3Cpath%20d%3D%22M32%2011%2053%2032%2032%2053%2011%2032Z%20M20%2027v13h8l4%204%204-4h8V27h-8l-4%204-4-4z%20M32%2031v13%22%20fill%3D%22none%22%20stroke%3D%22%23efbb88%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fsvg%3E">
 <meta name="theme-color" content="#15161b">
-<title>Silicon Oath | Offline Android Diagnostics &amp; Signed Records</title>
+<title>Silicon Oath | Offline iPhone &amp; Android Diagnostics · Signed Hardware Proof</title>
 <meta name="google-site-verification" content="tzxAqyeClG9uImxL9-nxcNpntUaUyYHo9AYm-GWuFsY">
 <script type="application/ld+json">
 {
@@ -47,6 +47,7 @@
 </script>
 <link rel="stylesheet" href="./style.css?v=wax-frontispiece">
 <script defer src="./signature-exhibit.js"></script>
+<script defer src="./covenant-ui.js?v=1"></script>
 <style>
 .seal-case{--clay:#edb78b;--folio:#fbefde;--desk:#271c23;--ink2:#392820;background:radial-gradient(ellipse at 19% 28%,#4b2b34,transparent 55%),var(--desk);color:#fae8d5;border-block:1px solid #936250;padding:clamp(2.25rem,6vw,6rem) 0}
 .seal-case-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,6vw,5.2rem);align-items:center}
@@ -78,21 +79,59 @@
 .founder-proof ul{margin:.95rem 0 0;padding:0;list-style:none;display:flex;gap:.5rem 1.35rem;flex-wrap:wrap}
 .founder-proof a{text-underline-offset:.25em;display:inline-block;padding:.4rem 0}
 @media(max-width:700px){.founder-register{grid-template-columns:1fr}}
+
+/* Revamped All-Platform Band + Interactive Bilingual Covenant & Live Seal */
+.so-pulse-pill{display:inline-flex;align-items:center;gap:.45rem;margin-top:.85rem;padding:.35rem .68rem;border:1px solid #7c5646;background:#1c1418;color:#f3cfa6;font:700 .62rem/1.35 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.so-pulse-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#48c774;box-shadow:0 0 8px #48c774}
+.so-pulse-pill[data-state="offline"]::before{background:#edb78b;box-shadow:none}
+.so-cap-band{background:linear-gradient(180deg,#191317 0%,#22171d 100%);color:#f7eadb;border-block:1px solid #63463c;padding:clamp(1.8rem,4.5vw,3.4rem) 0}
+.so-cap-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.so-cap-head p{margin:0;font:700 .68rem/1.4 var(--mono);letter-spacing:.11em;color:#edb78b;text-transform:uppercase}
+.so-cap-head h2{margin:.25rem 0 0;font:700 clamp(1.55rem,4vw,2.5rem)/1.06 var(--serif);color:#fff2e3;letter-spacing:-.03em}
+.so-cap-cta{display:inline-flex;align-items:center;gap:.45rem;padding:.62rem .95rem;border:1px solid #c29271;background:#563138;color:#fff2e3;text-decoration:none;font:700 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.so-cap-cta:hover{background:#6e3f47}
+.so-cap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#5c4036;border:1px solid #5c4036}
+.so-cap-card{background:#181216;padding:clamp(.95rem,2.4vw,1.35rem);display:flex;flex-direction:column;gap:.42rem}
+.so-cap-card span{font:700 .62rem/1.4 var(--mono);letter-spacing:.1em;color:#edb78b;text-transform:uppercase}
+.so-cap-card h3{margin:0;font:700 1.08rem/1.18 var(--serif);color:#fff2e3}
+.so-cap-card p{margin:0;font-size:.86rem;line-height:1.48;color:#d6bfb0}
+@media(max-width:920px){.so-cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.so-cap-grid{grid-template-columns:1fr}}
+
+.so-cov-bar{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.85rem 0 .7rem}
+.so-lang-bar{display:inline-flex;border:1px solid #7c5448;background:#161014}
+.so-lang-bar button{border:0;background:transparent;color:#d9c0ae;font:700 .64rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.46rem .68rem;cursor:pointer}
+.so-lang-bar button.is-active{background:#66373f;color:#fff2e3}
+.so-seal-ring{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;margin:.75rem 0 .75rem}
+.so-seal-ring button{min-height:40px;border:1px solid #6b493d;background:#181216;color:#e8c7aa;font:700 .82rem/1 var(--serif);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.so-seal-ring button.is-active,.so-seal-ring button:hover{background:#66373f;border-color:#edb78b;color:#fff4e6}
+.so-spotlight{border-left:3px solid #edb78b;background:#171115;padding:.68rem .85rem;margin:0 0 1rem;text-align:left}
+.so-spotlight strong{display:block;font:700 .65rem/1.4 var(--mono);letter-spacing:.09em;color:#edb78b;margin-bottom:.18rem}
+.so-spotlight span{display:block;color:#e6d0be;font-size:.86rem;line-height:1.45}
+.binding-wax-emblem{transition:transform .2s ease}
+.covenant-spec .spec-articles>li{cursor:pointer;transition:background .15s}
+.covenant-spec .spec-articles>li.is-spotlit{background:#342228;box-shadow:inset 3px 0 #edb78b}
+.spec-sw{margin:.42rem 0 0;padding-top:.38rem;border-top:1px dashed #5a4037;color:#f3cfa6;font-size:.84rem;line-height:1.45;font-style:italic}
+.spec-proof{display:inline-block;margin-top:.48rem;padding:.18rem .46rem;border:1px solid #66483c;background:#151013;color:#d8b89f;font:700 .59rem/1.35 var(--mono);letter-spacing:.05em}
+[data-lang-mode="en"] .spec-sw{display:none}
+[data-lang-mode="sw"] .vow,[data-lang-mode="sw"] .practice{display:none}
+[data-lang-mode="sw"] .spec-sw{border-top:0;padding-top:0;font-style:normal;color:#f5eae0;font-size:.94rem}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast wrap"><a class="mark" href="#main"><span aria-hidden="true">◈</span><strong>SILICON<br>OATH</strong></a><span class="origin">DEVICE EVIDENCE<br>THIKA · KENYA</span><nav aria-label="Main"><a href="#covenant">The Covenant</a><a href="#case">How it works</a><a href="./verify.html">Verify</a><a class="navpilot" href="#pilot">Pilot <svg class="ui-arrow" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav></header>
+<header class="mast wrap"><a class="mark" href="#main"><span aria-hidden="true">◈</span><strong>SILICON<br>OATH</strong></a><span class="origin">DEVICE EVIDENCE<br>NAIROBI &amp; THIKA · KE</span><nav aria-label="Main"><a href="#covenant">The Covenant</a><a href="#platforms">Capabilities</a><a href="./verify.html">Verify</a><a class="navpilot" href="#pilot">Pilot <svg class="ui-arrow" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav></header>
 <main id="main">
 <section class="witness-hero" aria-labelledby="title">
 <div class="wrap">
-  <div class="witness-register"><span><b>01</b> THE HANDOFF</span><span>BUILT IN THIKA, KENYA</span></div>
+  <div class="witness-register"><span><b>01</b> THE HANDOFF</span><span>BUILT IN KENYA · iPHONE &amp; ANDROID</span></div>
   <div class="witness-spread">
     <div class="witness-intro">
-      <p class="witness-kicker">OFFLINE EVIDENCE FOR PHYSICAL DEVICES</p>
+      <p class="witness-kicker">OFFLINE POCKET FORENSICS FOR PHYSICAL DEVICES</p>
       <h1 id="title">When a device fails,<br><em>the facts should travel.</em></h1>
-      <p class="witness-deck">Silicon Oath runs offline diagnostics on supported Android handsets and creates signed inspection records. Each record separates what the device did from what the technician concluded, so repairers, trade-in teams, lenders and claims assessors can check what was recorded before deciding what to do next.</p>
-      <div class="witness-actions"><a class="action" href="#verify">Verify a sample record <svg class="ui-arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v11m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#covenant">Read the Covenant</a></div>
+      <p class="witness-deck">Silicon Oath runs 100% offline hardware diagnostics across Apple iPhone and Android handsets straight over OTG — minting unforgeable Ed25519 certificates that separate raw hardware truth from guesswork, with 0% access to personal photos, chats, or M-Pesa.</p>
+      <div class="witness-actions"><a class="action" href="./verify.html">Verify a live certificate <svg class="ui-arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#covenant">Read the Covenant</a><a href="#verify">Try tamper demo</a></div>
+      <div class="so-pulse-pill" data-so-registry>CHECKING LIVE FLEET REGISTRY…</div>
     </div>
     <figure class="witness-object" aria-labelledby="witness-label">
       <figcaption><span id="witness-label">A DEVICE AT THE BENCH</span><span>ILLUSTRATIVE</span></figcaption>
@@ -125,7 +164,40 @@
   <a href="#case"><span>02 / REPAIR TEAMS</span><strong>What does the next bench need?</strong></a>
   <a href="#roadmap"><span>03 / FLEETS, FINANCE &amp; INSURANCE</span><strong>Can we act on the same record?</strong></a>
 </div></div>
-<section class="covenantband covenant-charter covenant-spec binding-charter" id="covenant" aria-labelledby="covenant-title">
+<section class="so-cap-band" id="platforms" aria-labelledby="cap-title">
+<div class="wrap">
+  <div class="so-cap-head">
+    <div>
+      <p>ALL-PLATFORM POCKET ENGINE · ZERO LAPTOP · 100% OFFLINE</p>
+      <h2 id="cap-title">One handset. Every platform.<br>Unforgeable hardware truth.</h2>
+    </div>
+    <a class="so-cap-cta" href="./verify.html">Open Live Certificate Verifier →</a>
+  </div>
+  <div class="so-cap-grid">
+    <article class="so-cap-card">
+      <span>01 / APPLE iPHONE (A9–A18 PRO)</span>
+      <h3>Battery, Panics &amp; Swapped Parts</h3>
+      <p>Direct USBMux / AFC / iBoot telemetry over OTG: true battery health &amp; cycles, kernel panic decoding, region/SIM state, and non-genuine component signals.</p>
+    </article>
+    <article class="so-cap-card">
+      <span>02 / SAMSUNG &amp; ANDROID OEMs</span>
+      <h3>Knox 0x0 &amp; PayGo Anti-Scam</h3>
+      <p>Verifies Samsung Knox warranty fuses, flags hidden M-KOPA / Watu / Safaricom PayGo &amp; MDM locks, charging rails, and bootloader status across Xiaomi, Tecno, Infinix, Oppo &amp; Pixel.</p>
+    </article>
+    <article class="so-cap-card">
+      <span>03 / KENYA ODPC 2019 §41</span>
+      <h3>0% Customer Data Access</h3>
+      <p>Executes inside anonymous sealed Linux kernel RAM (<code>memfd_create</code>) with zero disk footprints. Never opens photos, WhatsApp, SMS, contacts, or M-Pesa.</p>
+    </article>
+    <article class="so-cap-card">
+      <span>04 / CRYPTOGRAPHIC PROOF</span>
+      <h3>1-Second Browser Verification</h3>
+      <p>Every scan mints an Ed25519 / Hardware-TEE P-256 signed QR &amp; WhatsApp certificate checked locally against our live revocation registry — impossible to Photoshop or forge.</p>
+    </article>
+  </div>
+</div>
+</section>
+<section class="covenantband covenant-charter covenant-spec binding-charter" id="covenant" data-cov-root data-lang-mode="both" aria-labelledby="covenant-title">
 <div class="shell covenant binding-shell">
 <div class="binding-document">
   <header class="binding-header">
@@ -136,7 +208,7 @@
      <h2 id="covenant-title">The Covenant</h2>
      <p class="binding-motto">A steady hand. A faithful record.</p>
     </div>
-    <figure class="binding-wax-emblem">
+    <figure class="binding-wax-emblem" data-seal-tilt>
      <img src="./covenant-wax-seal.webp" width="530" height="530" loading="lazy" decoding="async" alt="Red wax seal with a gold Silicon Oath monogram and seven Roman numerals.">
      <figcaption>The practitioner’s seal</figcaption>
     </figure>
@@ -144,24 +216,36 @@
    <div class="binding-divider" aria-hidden="true"><span>◆</span></div>
    <p class="binding-premise">Someone trusted us with more than glass. We return their device without taking their privacy, their memories, or their trust.</p>
    <p class="binding-declaration">Before I touch the device, I take this oath.</p>
-   <nav class="binding-index" aria-label="Covenant article index">
-<a href="#article-1"><span aria-hidden="true">I</span><span class="spec-visually-hidden">: Memory before machinery</span></a>
-<a href="#article-2"><span aria-hidden="true">II</span><span class="spec-visually-hidden">: Access is not permission</span></a>
-<a href="#article-3"><span aria-hidden="true">III</span><span class="spec-visually-hidden">: Trust cannot be unblown</span></a>
-<a href="#article-4"><span aria-hidden="true">IV</span><span class="spec-visually-hidden">: Diagnosis before the blade</span></a>
-<a href="#article-5"><span aria-hidden="true">V</span><span class="spec-visually-hidden">: The craft must outlive us</span></a>
-<a href="#article-6"><span aria-hidden="true">VI</span><span class="spec-visually-hidden">: Clean hands, clear title</span></a>
-<a href="#article-7"><span aria-hidden="true">VII</span><span class="spec-visually-hidden">: Let the record speak</span></a>
-</nav>
+   <div class="so-cov-bar">
+     <span class="so-pulse-pill" style="margin-top:0" data-so-registry>CHECKING LIVE FLEET REGISTRY…</span>
+     <div class="so-lang-bar" role="group" aria-label="Covenant language">
+       <button type="button" data-cov-lang="en">EN</button>
+       <button type="button" data-cov-lang="sw">Kiswahili</button>
+       <button type="button" data-cov-lang="both" class="is-active">Both</button>
+     </div>
+   </div>
+   <div class="so-seal-ring" role="group" aria-label="Inspect engineering guarantee by article">
+     <button type="button" data-seal-article="I">I</button>
+     <button type="button" data-seal-article="II" class="is-active">II</button>
+     <button type="button" data-seal-article="III">III</button>
+     <button type="button" data-seal-article="IV">IV</button>
+     <button type="button" data-seal-article="V">V</button>
+     <button type="button" data-seal-article="VI">VI</button>
+     <button type="button" data-seal-article="VII">VII</button>
+   </div>
+   <div class="so-spotlight" data-seal-readout aria-live="polite">
+     <strong>ARTICLE II · ACCESS IS NOT PERMISSION</strong>
+     <span>Enforced via anonymous sealed Linux kernel RAM execution (memfd_create) &amp; Kenya ODPC Act 2019 §41 non-custodial hygiene.</span>
+   </div>
   </header>
   <ol class="spec-articles articles" aria-label="The seven articles of the Covenant" role="list">
-<li id="article-1"><article aria-labelledby="spec-title-1"><div class="spec-id"><span>ARTICLE I</span><span lang="la">PRIMUM NON NOCERE</span></div><h3 id="spec-title-1">Memory before machinery</h3><p class="vow">I preserve the life stored here.</p><p class="practice">Consent and backup before any erasure.</p></article></li>
-<li id="article-2"><article aria-labelledby="spec-title-2"><div class="spec-id"><span>ARTICLE II</span><span lang="la">SANCTUM MEMORIAE</span></div><h3 id="spec-title-2">Access is not permission</h3><p class="vow">I inspect the fault, not a private life.</p><p class="practice">No browsing. No copying. No disclosure.</p><a class="spec-related" href="#case">See what stays out of the docket <span aria-hidden="true">↗</span></a></article></li>
-<li id="article-3"><article aria-labelledby="spec-title-3"><div class="spec-id"><span>ARTICLE III</span><span lang="la">FUSUS INVIOLATUS</span></div><h3 id="spec-title-3">Trust cannot be unblown</h3><p class="vow">I respect factory fuses and secure boot.</p><p class="practice">No irreversible change by guesswork.</p></article></li>
-<li id="article-4"><article aria-labelledby="spec-title-4"><div class="spec-id"><span>ARTICLE IV</span><span lang="la">VENENUM PROHIBITUM</span></div><h3 id="spec-title-4">Diagnosis before the blade</h3><p class="vow">I measure before I alter.</p><p class="practice">Unknown is a finding, never a pass.</p><a class="spec-related" href="#case">See how the docket handles an unknown <span aria-hidden="true">↗</span></a></article></li>
-<li id="article-5"><article aria-labelledby="spec-title-5"><div class="spec-id"><span>ARTICLE V</span><span lang="la">LINEA MAGISTRI</span></div><h3 id="spec-title-5">The craft must outlive us</h3><p class="vow">I teach the method and name the cost.</p><p class="practice">No hidden charges. No captive customer.</p></article></li>
-<li id="article-6"><article aria-labelledby="spec-title-6"><div class="spec-id"><span>ARTICLE VI</span><span lang="la">MANUM PURAM</span></div><h3 id="spec-title-6">Clean hands, clear title</h3><p class="vow">I establish consent and lawful custody.</p><p class="practice">Disputed ownership pauses the repair.</p></article></li>
-<li id="article-7"><article aria-labelledby="spec-title-7"><div class="spec-id"><span>ARTICLE VII</span><span lang="la">SIGILLUM FIDEI</span></div><h3 id="spec-title-7">Let the record speak</h3><p class="vow">I record what I observed and changed.</p><p class="practice">A signature must never dress up a lie.</p><a class="spec-related" href="#verify">Try the signature check <span aria-hidden="true">↗</span></a></article></li>
+<li id="article-1" data-article-num="I" data-article-title="MEMORY BEFORE MACHINERY" data-article-proof="Read-only diagnostic default — zero destructive writes without explicit owner consent &amp; backup."><article aria-labelledby="spec-title-1"><div class="spec-id"><span>ARTICLE I</span><span lang="la">PRIMUM NON NOCERE</span></div><h3 id="spec-title-1">Memory before machinery</h3><p class="vow">I preserve the life stored here.</p><p class="practice">Consent and backup before any erasure.</p><p class="spec-sw" lang="sw">Hatufuti picha, namba, wala kumbukumbu zako bila idhini yako ya wazi.</p><span class="spec-proof">READ-ONLY DEFAULT</span></article></li>
+<li id="article-2" data-article-num="II" data-article-title="ACCESS IS NOT PERMISSION" data-article-proof="Anonymous sealed kernel RAM execution (memfd_create) — never opens Gallery, WhatsApp, SMS, or M-Pesa (ODPC 2019 §41)."><article aria-labelledby="spec-title-2"><div class="spec-id"><span>ARTICLE II</span><span lang="la">SANCTUM MEMORIAE</span></div><h3 id="spec-title-2">Access is not permission</h3><p class="vow">I inspect the fault, not a private life.</p><p class="practice">No browsing. No copying. No disclosure.</p><p class="spec-sw" lang="sw">Hatupekui jumbe, M-Pesa, wala faili zako za siri; kazi hufanyika kwa RAM pekee.</p><span class="spec-proof">SEALED RAM · ODPC §41</span> <a class="spec-related" href="#case">See what stays out of the docket <span aria-hidden="true">↗</span></a></article></li>
+<li id="article-3" data-article-num="III" data-article-title="TRUST CANNOT BE UNBLOWN" data-article-proof="Samsung Knox 0x0 invariant &amp; bootloader-unlock firewall — never trips factory security fuses."><article aria-labelledby="spec-title-3"><div class="spec-id"><span>ARTICLE III</span><span lang="la">FUSUS INVIOLATUS</span></div><h3 id="spec-title-3">Trust cannot be unblown</h3><p class="vow">I respect factory fuses and secure boot.</p><p class="practice">No irreversible change by guesswork.</p><p class="spec-sw" lang="sw">Hatuharibu ulinzi wa kiwanda (Knox 0x0) wala kufanya mabadiliko yasiyorudishika.</p><span class="spec-proof">KNOX 0x0 INVARIANT</span></article></li>
+<li id="article-4" data-article-num="IV" data-article-title="DIAGNOSIS BEFORE THE BLADE" data-article-proof="Ed25519 signed release manifest verifies unmodified diagnostic binaries — unknown is recorded as unknown."><article aria-labelledby="spec-title-4"><div class="spec-id"><span>ARTICLE IV</span><span lang="la">VENENUM PROHIBITUM</span></div><h3 id="spec-title-4">Diagnosis before the blade</h3><p class="vow">I measure before I alter.</p><p class="practice">Unknown is a finding, never a pass.</p><p class="spec-sw" lang="sw">Tunapima tatizo kwa ushahidi wa kweli kabla ya kufungua au kubadilisha kipuri.</p><span class="spec-proof">SIGNED MANIFEST</span> <a class="spec-related" href="#case">See how the docket handles an unknown <span aria-hidden="true">↗</span></a></article></li>
+<li id="article-5" data-article-num="V" data-article-title="THE CRAFT MUST OUTLIVE US" data-article-proof="Transparent upfront pricing and open verification — zero hidden fees, zero captive customer lock-in."><article aria-labelledby="spec-title-5"><div class="spec-id"><span>ARTICLE V</span><span lang="la">LINEA MAGISTRI</span></div><h3 id="spec-title-5">The craft must outlive us</h3><p class="vow">I teach the method and name the cost.</p><p class="practice">No hidden charges. No captive customer.</p><p class="spec-sw" lang="sw">Bei ni wazi mapema bila ada za siri; mteja ana uhuru kamili wa kifaa chake.</p><span class="spec-proof">ZERO LOCK-IN</span></article></li>
+<li id="article-6" data-article-num="VI" data-article-title="CLEAN HANDS, CLEAR TITLE" data-article-proof="Hardware Keystore P-256 / HWID station binding plus PayGo (M-KOPA/Watu) &amp; MDM lock detection."><article aria-labelledby="spec-title-6"><div class="spec-id"><span>ARTICLE VI</span><span lang="la">MANUM PURAM</span></div><h3 id="spec-title-6">Clean hands, clear title</h3><p class="vow">I establish consent and lawful custody.</p><p class="practice">Disputed ownership pauses the repair.</p><p class="spec-sw" lang="sw">Tunathibitisha umiliki halali na idhini kabla ya huduma yoyote kuanza.</p><span class="spec-proof">PAYGO &amp; CUSTODY CHECK</span></article></li>
+<li id="article-7" data-article-num="VII" data-article-title="LET THE RECORD SPEAK" data-article-proof="Cold Ed25519 Root Authority + Hardware TEE P-256 signatures verified 100% locally in your browser."><article aria-labelledby="spec-title-7"><div class="spec-id"><span>ARTICLE VII</span><span lang="la">SIGILLUM FIDEI</span></div><h3 id="spec-title-7">Let the record speak</h3><p class="vow">I record what I observed and changed.</p><p class="practice">A signature must never dress up a lie.</p><p class="spec-sw" lang="sw">Kila hatua inarekodiwa kwa uaminifu na kutiwa muhuri wa kidijitali.</p><span class="spec-proof">ED25519 + TEE P-256 SEAL</span> <a class="spec-related" href="./verify.html">Verify a live certificate <span aria-hidden="true">↗</span></a></article></li>
 </ol>
   <div class="binding-end">
 <div class="binding-seal" aria-hidden="true"><svg viewBox="0 0 68 68"><path d="M34 4 64 34 34 64 4 34Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 32h8l5-11 6 25 4-14h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
@@ -274,5 +358,5 @@
   </div>
 </section>
 </main>
-<footer class="wrap footer"><span>◈ SILICON OATH / THIKA, KENYA</span><a href="https://www.linkedin.com/company/silicon-oath/">LinkedIn <svg class="ui-arrow" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></footer>
+<footer class="wrap footer"><span>◈ SILICON OATH / NAIROBI &amp; THIKA, KENYA</span><span style="display:flex;gap:1.1rem;flex-wrap:wrap"><a href="./verify.html">Verify Certificate</a><a href="https://wa.me/254798489594?text=Hello%20Silicon%20Oath%2C%20I%20want%20to%20verify%20or%20certify%20a%20phone" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/company/silicon-oath/">LinkedIn <svg class="ui-arrow" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></footer>
 </body></html>
