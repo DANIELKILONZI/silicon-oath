@@ -40,6 +40,29 @@
   .v-body dt{font-weight:700;color:#604637;font-size:.84rem}
   .v-body dd{margin:0;font-weight:700;color:#271c23;font-size:.88rem;overflow-wrap:anywhere;font-family:var(--mono,monospace)}
   .v-meta{font:600 .72rem/1.45 var(--mono,monospace);color:#755745;margin-top:.5rem}
+  .v-cov{background:#21171e;border:1px solid #936250;box-shadow:6px 6px 0 #120d11;padding:clamp(1.1rem,3.5vw,1.8rem);margin:1.6rem 0 1.8rem}
+  .v-cov-reg{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;border-bottom:1px solid #593b32;padding-bottom:.55rem;margin-bottom:1rem;font:700 .66rem/1.4 var(--mono,monospace);letter-spacing:.11em;color:#edb78b;text-transform:uppercase}
+  .v-cov-front{display:grid;grid-template-columns:minmax(0,1fr) clamp(5.8rem,26vw,9.4rem);gap:clamp(.85rem,3vw,1.6rem);align-items:center;margin-bottom:1rem}
+  .v-cov-pre{font:700 .68rem/1.4 var(--mono,monospace);letter-spacing:.1em;color:#edb78b;text-transform:uppercase;margin:0 0 .35rem}
+  .v-cov-front h2{font:700 clamp(1.85rem,6vw,2.75rem)/1 var(--serif,Georgia,serif);color:#fff1e2;margin:0 0 .45rem;letter-spacing:-.03em}
+  .v-cov-motto{font:italic 1rem/1.35 var(--serif,Georgia,serif);color:#f3d6bf;margin:0}
+  .v-cov-seal{margin:0;padding:.35rem;border:1px solid #7c5448;border-radius:49% 49% .25rem .25rem;background:#151114;box-shadow:0 12px 24px #0e080ba0;text-align:center}
+  .v-cov-seal img{display:block;width:100%;height:auto;border-radius:48% 48% 18% 18%}
+  .v-cov-seal figcaption{padding:.35rem 0 .1rem;color:#eac3a3;font:700 .52rem/1.25 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase}
+  .v-cov-premise{color:#e6cdb9;font-size:.94rem;line-height:1.5;margin:0 0 .5rem}
+  .v-cov-decl{font:700 .88rem/1.45 var(--serif,Georgia,serif);color:#fff1e2;margin:0 0 1.1rem;padding-bottom:.9rem;border-bottom:1px solid #593b32}
+  .v-cov-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#593b32;border:1px solid #593b32}
+  .v-cov-list>li{background:#1b1318;padding:.85rem .9rem}
+  .v-cov-list>li:last-child{grid-column:1/-1;background:#261a21}
+  .v-cov-id{display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap;font:700 .62rem/1.4 var(--mono,monospace);letter-spacing:.09em;color:#edb78b;margin-bottom:.3rem}
+  .v-cov-list h3{font:700 1.06rem/1.15 var(--serif,Georgia,serif);color:#fff1e2;margin:0 0 .32rem}
+  .v-cov-vow{margin:0 0 .18rem;color:#fae8d5;font-size:.88rem;line-height:1.4}
+  .v-cov-rule{margin:0;color:#cbb2a0;font-size:.8rem;line-height:1.4}
+  .v-cov-end{margin-top:1.1rem;padding-top:1rem;border-top:1px solid #593b32;text-align:center}
+  .v-cov-end p{font:700 1.15rem/1.25 var(--serif,Georgia,serif);color:#fff1e2;margin:0 0 .35rem}
+  .v-cov-end em{color:#edb78b;font-style:italic}
+  .v-cov-end small{display:block;color:#bfa695;font-size:.76rem;line-height:1.4}
+  @media(max-width:580px){.v-cov-list{grid-template-columns:1fr}}
   .v-foot{border-top:1px solid #593b32;padding-top:1rem;display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;font-size:.84rem;color:#d6bba6}
   .v-foot a{color:#edb78b;text-decoration:none;font-weight:700}
   .v-foot a:hover{text-decoration:underline}
@@ -81,6 +104,74 @@
     </div>
   </section>
 
+  <section id="covenant" class="v-cov" aria-labelledby="covenant-title">
+    <div class="v-cov-reg">
+      <span>SILICON OATH</span>
+      <span>THE PRACTITIONER’S COVENANT · ARTICLES I–VII</span>
+    </div>
+    <div class="v-cov-front">
+      <div>
+        <p class="v-cov-pre">To be held before the work begins</p>
+        <h2 id="covenant-title">The Covenant</h2>
+        <p class="v-cov-motto">A steady hand. A faithful record.</p>
+      </div>
+      <figure class="v-cov-seal">
+        <img src="./covenant-wax-seal.webp" width="530" height="530" loading="lazy" decoding="async" alt="Red wax seal with a gold Silicon Oath monogram and seven Roman numerals.">
+        <figcaption>The practitioner’s seal</figcaption>
+      </figure>
+    </div>
+    <p class="v-cov-premise">Someone trusted us with more than glass. We return their device without taking their privacy, their memories, or their trust.</p>
+    <p class="v-cov-decl">Before I touch the device, I take this oath.</p>
+    <ol class="v-cov-list" aria-label="The seven articles of the Covenant">
+      <li id="article-1">
+        <div class="v-cov-id"><span>ARTICLE I</span><span lang="la">PRIMUM NON NOCERE</span></div>
+        <h3>Memory before machinery</h3>
+        <p class="v-cov-vow">I preserve the life stored here.</p>
+        <p class="v-cov-rule">Consent and backup before any erasure.</p>
+      </li>
+      <li id="article-2">
+        <div class="v-cov-id"><span>ARTICLE II</span><span lang="la">SANCTUM MEMORIAE</span></div>
+        <h3>Access is not permission</h3>
+        <p class="v-cov-vow">I inspect the fault, not a private life.</p>
+        <p class="v-cov-rule">No browsing. No copying. No disclosure.</p>
+      </li>
+      <li id="article-3">
+        <div class="v-cov-id"><span>ARTICLE III</span><span lang="la">FUSUS INVIOLATUS</span></div>
+        <h3>Trust cannot be unblown</h3>
+        <p class="v-cov-vow">I respect factory fuses and secure boot.</p>
+        <p class="v-cov-rule">No irreversible change by guesswork.</p>
+      </li>
+      <li id="article-4">
+        <div class="v-cov-id"><span>ARTICLE IV</span><span lang="la">VENENUM PROHIBITUM</span></div>
+        <h3>Diagnosis before the blade</h3>
+        <p class="v-cov-vow">I measure before I alter.</p>
+        <p class="v-cov-rule">Unknown is a finding, never a pass.</p>
+      </li>
+      <li id="article-5">
+        <div class="v-cov-id"><span>ARTICLE V</span><span lang="la">LINEA MAGISTRI</span></div>
+        <h3>The craft must outlive us</h3>
+        <p class="v-cov-vow">I teach the method and name the cost.</p>
+        <p class="v-cov-rule">No hidden charges. No captive customer.</p>
+      </li>
+      <li id="article-6">
+        <div class="v-cov-id"><span>ARTICLE VI</span><span lang="la">MANUM PURAM</span></div>
+        <h3>Clean hands, clear title</h3>
+        <p class="v-cov-vow">I establish consent and lawful custody.</p>
+        <p class="v-cov-rule">Disputed ownership pauses the repair.</p>
+      </li>
+      <li id="article-7">
+        <div class="v-cov-id"><span>ARTICLE VII</span><span lang="la">SIGILLUM FIDEI</span></div>
+        <h3>Let the record speak</h3>
+        <p class="v-cov-vow">I record what I observed and changed.</p>
+        <p class="v-cov-rule">A signature must never dress up a lie.</p>
+      </li>
+    </ol>
+    <div class="v-cov-end">
+      <p>Leave the circuit better.<br><em>Leave the person whole.</em></p>
+      <small>A practitioner’s pledge bound to every signed record. Not a hardware or regulatory certification.</small>
+    </div>
+  </section>
+
   <footer class="v-foot">
     <div>
       <strong>Silicon Oath Limited</strong> · Nairobi, Kenya<br>
@@ -88,6 +179,7 @@
     </div>
     <div>
       <a href="./">← Silicon Oath Home</a> ·
+      <a href="#covenant">The Covenant</a> ·
       <a href="https://wa.me/254798489594?text=Hello%20Silicon%20Oath%2C%20I%20want%20to%20verify%20or%20certify%20a%20phone" target="_blank" rel="noopener">WhatsApp Support (+254 798 489 594)</a>
     </div>
   </footer>
