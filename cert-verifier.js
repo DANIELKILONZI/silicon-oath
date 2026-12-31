@@ -63,13 +63,20 @@
   async function unpackProof(b64u) {
     const raw = b64uToBytes(b64u);
     let jsonBytes = raw;
-    if (raw.length >= 2 && raw[0] === 0x78) {
+    let zlibSlice = null;
+    if (raw.length >= 3 && raw[0] === 0x5a && raw[1] === 0x78) {
+      // Canonical so_cert_crypto.py format: b"Z" + zlib.compress(raw, 9)
+      zlibSlice = raw.slice(1);
+    } else if (raw.length >= 2 && raw[0] === 0x78) {
+      zlibSlice = raw;
+    }
+    if (zlibSlice !== null) {
       if (typeof DecompressionStream !== "function") {
         throw new Error("Browser lacks zlib DecompressionStream (please update Chrome/Safari).");
       }
       const ds = new DecompressionStream("deflate");
       const writer = ds.writable.getWriter();
-      writer.write(raw);
+      writer.write(zlibSlice);
       writer.close();
       const chunks = [];
       const reader = ds.readable.getReader();
@@ -80,7 +87,8 @@
       }
       jsonBytes = concatBytes(...chunks);
     }
-    return { proofBytes: jsonBytes, proof: JSON.parse(DEC.decode(jsonBytes)) };
+    // IMPORTANT: expectedSeal hashes `raw` (the exact base64url-decoded blob), matching so_cert_crypto.py!
+    return { proofBytes: raw, proof: JSON.parse(DEC.decode(jsonBytes)) };
   }
 
   // ---------- Pure-JS RFC 8032 Ed25519 Verifier (BigInt fallback for older Chrome/Safari) ----------
@@ -254,9 +262,11 @@
       const resp = await fetch(`${REVOCATIONS_URL}?t=${Math.floor(Date.now() / 60000)}`, { cache: "no-store" });
       if (!resp.ok) return { revSet, meta };
       const data = await resp.json();
-      const baseRev = data?.base_root?.revoked || data?.revoked || [];
-      for (const x of baseRev) revSet.add(String(x));
-      for (const x of (data?.subs || [])) revSet.add(String(x));
+      for (const arr of [data?.base_root?.subs, data?.base_root?.revoked, data?.subs, data?.revoked]) {
+        if (Array.isArray(arr)) {
+          for (const x of arr) revSet.add(String(x));
+        }
+      }
       meta = {
         live: true,
         epoch: data?.authority_epoch ?? null,
@@ -278,15 +288,20 @@
   }
 
   function normalizePayloadInput(rawInput) {
-    let txt = String(rawInput || "").trim();
+    let txt = String(rawInput || "").trim().replace(/^[`"']+|[`"']+$/g, "");
     if (!txt) return "";
     // Support full URLs like https://danielkilonzi.github.io/silicon-oath/verify.html#SO-CERT|v3|...
     const hashIdx = txt.indexOf("#SO-CERT|");
     if (hashIdx >= 0) {
-      txt = decodeURIComponent(txt.slice(hashIdx + 1));
+      txt = txt.slice(hashIdx + 1);
     } else {
-      const m = txt.match(/(SO-CERT\|v[23]\|[^\s"'<>]+)/);
+      const m = txt.match(/(SO-CERT\|v[23]\|[^\s"'<>`]+)/);
       if (m) txt = m[1];
+    }
+    try {
+      if (/%[0-9a-fA-F]{2}/.test(txt)) txt = decodeURIComponent(txt);
+    } catch {
+      // Keep raw if malformed percent escape
     }
     return txt.trim();
   }
