@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#15161b">
 <title>Silicon Oath | Verify Hardware Certificate &amp; The Covenant</title>
 <link rel="stylesheet" href="./style.css?v=wax-frontispiece">
-<script defer src="./cert-verifier.js?v=7"></script>
+<script defer src="./cert-verifier.js?v=8"></script>
 <script defer src="./covenant-ui.js?v=2"></script>
 <style>
   :root{--so-bg:#161015;--so-card:#23181f;--so-gold:#edb78b;--so-copper:#c29271;--so-line:#634338;--so-cream:#fff2e3;--so-muted:#d9c0ae}
@@ -52,12 +52,32 @@
   .v-card[data-state="invalid"] .v-banner{background:#6d1b1b;color:#ffe6e6}
   .v-banner{padding:.78rem 1rem;font:750 .76rem/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
   .v-body{position:relative;padding:1.05rem 1.15rem}
-  .v-stamp{display:none;float:right;margin:0 0 .6rem .8rem;text-align:center}
-  .v-card[data-state="valid"] .v-stamp{display:block}
-  .v-stamp img{width:64px;height:64px;border-radius:50%;border:2px solid #8c3a2b;box-shadow:0 4px 12px #39282040;display:block;margin:0 auto}
-  .v-stamp span{display:block;margin-top:.2rem;font:800 .52rem/1.2 var(--mono,monospace);letter-spacing:.09em;color:#154a2b;text-transform:uppercase}
-  .v-broken{display:none;float:right;margin:0 0 .6rem .8rem;padding:.35rem .55rem;border:2px solid #9b2226;color:#9b2226;font:800 .64rem/1.2 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;transform:rotate(-5deg)}
-  .v-card[data-state="invalid"] .v-broken{display:inline-block}
+  /* The Covenant wax reflects the existing verifier's outcome. It never establishes device condition. */
+  .v-proof-result{display:none;float:right;margin:0 0 .6rem 1rem;text-align:center;width:clamp(76px,17vw,102px);color:#755745}
+  .v-card[data-state="valid"] .v-proof-result,.v-card[data-state="warn"] .v-proof-result,.v-card[data-state="invalid"] .v-proof-result{display:block}
+  .v-proof-wax{position:relative;width:clamp(58px,13vw,82px);aspect-ratio:1;margin:0 auto .32rem}
+  .v-proof-wax img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:28%;transition:transform .32s ease,opacity .16s ease,filter .16s ease}
+  .v-proof-full{opacity:.4;filter:grayscale(1)}
+  .v-proof-split{opacity:0}
+  .v-proof-split.left{clip-path:polygon(0 0,55% 0,45% 30%,59% 47%,43% 70%,53% 100%,0 100%)}
+  .v-proof-split.right{clip-path:polygon(55% 0,100% 0,100% 100%,53% 100%,43% 70%,59% 47%,45% 30%)}
+  .v-proof-label{display:none;font:800 .57rem/1.3 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase}
+  .v-card[data-state="valid"] .v-proof-full{opacity:1;filter:none}
+  .v-card[data-state="valid"] .v-proof-label.intact{display:block;color:#154a2b}
+  .v-card[data-state="warn"] .v-proof-full{opacity:.45;filter:grayscale(1)}
+  .v-card[data-state="warn"] .v-proof-wax::after{content:"!";position:absolute;bottom:0;right:0;width:22px;height:22px;display:grid;place-items:center;background:#80530d;color:#fff4db;border:2px solid #fff4db;border-radius:50%;font:900 .8rem/1 var(--mono,monospace)}
+  .v-card[data-state="warn"] .v-proof-label.review{display:block;color:#80530d}
+  .v-card[data-state="invalid"] .v-proof-full{opacity:0}
+  .v-card[data-state="invalid"] .v-proof-split{opacity:.85;filter:saturate(.7)}
+  .v-card[data-state="invalid"] .v-proof-split.left{transform:translate(-6%,4%) rotate(-7deg)}
+  .v-card[data-state="invalid"] .v-proof-split.right{transform:translate(6%,-3%) rotate(7deg)}
+  .v-card[data-state="invalid"] .v-proof-label.rejected{display:block;color:#9b2226}
+  .v-proof-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#593b32;border:1px solid #593b32;margin:.85rem 0 0}
+  .v-proof-legend>div{background:#181015;padding:.58rem .62rem;color:var(--so-muted);font-size:.76rem;line-height:1.4}
+  .v-proof-legend b{display:block;font:750 .65rem/1.3 var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.22rem}
+  .v-proof-legend .ok b{color:#b6e3be}.v-proof-legend .hold b{color:#f0c17e}.v-proof-legend .stop b{color:#ffc0b1}
+  @media(max-width:420px){.v-proof-legend{grid-template-columns:1fr}.v-proof-result{margin-left:.6rem;width:70px}}
+  @media(prefers-reduced-motion:reduce){.v-proof-wax img{transition:none}}
   .v-body h2{margin:0 0 .35rem;font:700 clamp(1.22rem,3.6vw,1.6rem)/1.18 var(--serif,Georgia,serif);color:#271c23}
   .v-sub{margin:0 0 .9rem;font-size:.92rem;color:#583e31;line-height:1.45}
   .v-body dl{margin:0 0 .9rem;border-top:1px solid #d5bda6;clear:both}
@@ -122,6 +142,8 @@
     .v-hero h1,.v-lead,.so-charter,.so-front h2,.so-articles h3,.so-vow,.so-rule,.so-sw{color:#111!important}
     .v-card,.so-charter,.so-articles>li{box-shadow:none!important;background:#fff!important;border-color:#999!important}
     .v-card[data-state="valid"] .v-banner{background:#154a2b!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .v-card[data-state="warn"] .v-banner{background:#734b12!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .v-card[data-state="invalid"] .v-banner{background:#6d1b1b!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
 </head>
@@ -153,13 +175,19 @@
   </header>
 
   <section id="result-card" class="v-card" hidden>
-    <div id="result-badge" class="v-banner">CHECKING...</div>
+    <div id="result-badge" class="v-banner" role="status" aria-live="polite">CHECKING...</div>
     <div class="v-body">
-      <div class="v-stamp" aria-hidden="true"><img src="./covenant-wax-seal.webp" alt=""><span>Seal Intact</span></div>
-      <div class="v-broken" aria-hidden="true">Seal Broken</div>
+      <figure class="v-proof-result" aria-hidden="true">
+        <div class="v-proof-wax">
+          <img class="v-proof-full" src="./covenant-wax-seal.webp" width="82" height="82" alt="">
+          <img class="v-proof-split left" src="./covenant-wax-seal.webp" width="82" height="82" alt="">
+          <img class="v-proof-split right" src="./covenant-wax-seal.webp" width="82" height="82" alt="">
+        </div>
+        <figcaption><span class="v-proof-label intact">Seal intact</span><span class="v-proof-label review">Review required</span><span class="v-proof-label rejected">Record rejected</span></figcaption>
+      </figure>
       <h2 id="result-title"></h2>
       <p id="result-sub" class="v-sub"></p>
-      <p class="v-sub"><strong>Before relying on this result:</strong> match the inspection to the exact phone and date. A valid signature cannot establish a missing physical test, ownership, lender clearance, or current condition. Check the registry status below; hold the transaction if critical evidence is missing.</p>
+      <p class="v-sub"><strong>Before relying on this result:</strong> match the inspection to the exact phone and date. A valid signature cannot establish a missing physical test, ownership, lender clearance, or current condition. Read the detailed verdict and registry status below; hold the transaction if critical evidence is missing. A rejected record is not automatically proof of fraud.</p>
       <dl id="result-fields"></dl>
       <div class="v-actions">
         <button id="btn-copy-proof" type="button" class="v-btn light">Copy Proof Summary</button>
@@ -178,6 +206,7 @@
       <button id="btn-scan-qr" type="button" class="v-btn alt" hidden>Scan QR with Camera</button>
       <button id="btn-clear" type="button" class="v-btn alt">Clear</button>
     </div>
+    <div class="v-proof-legend" aria-label="Meaning of the three seal states"><div class="ok"><b>✓ Seal intact</b>The signature passed. Still match the handset and check the registry.</div><div class="hold"><b>! Review required</b>Read the freshness warning or demo notice. Ask for a usable record.</div><div class="stop"><b>× Record rejected</b>Do not rely on this result. Read the reason before drawing a conclusion.</div></div>
     <div id="qr-scanner-box" class="v-qr-box" hidden>
       <p id="qr-status">Initializing camera…</p>
       <video id="qr-video" playsinline muted></video>
