@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Generate and print a custom Silicon Oath Shop Countertop Poster with QR verifier, Red Wax Seal, and The Practitioner's Covenant for your repair bench or Ex-UK phone desk.">
 <meta property="og:title" content="Silicon Oath | Printable Shop Countertop Poster &amp; QR Display">
-<meta property="og:description" content="Customize with your shop name, station ID, and certificate offer — print or laminate in A4 for your phone counter in 10 seconds.">
+<meta property="og:description" content="Customize a shop-name display, bench reference and suggested inspection offer. Print the A4 poster and show customers how to verify their actual signed reports.">
 <meta property="og:image" content="https://danielkilonzi.github.io/silicon-oath/covenant-share.jpg">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23191922%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22none%22%20stroke%3D%22%23efbb88%22%2F%3E%3Cpath%20d%3D%22M32%2011%2053%2032%2032%2053%2011%2032Z%20M20%2027v13h8l4%204%204-4h8V27h-8l4%204-4-4z%20M32%2031v13%22%20fill%3D%22none%22%20stroke%3D%22%23efbb88%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fsvg%3E">
@@ -120,6 +120,7 @@
       <a href="./">Home</a>
       <a href="./verify.html">Verify</a>
       <a href="./#shops">For Shops</a>
+      <a href="./#pilot">Request a pilot</a>
       <a href="https://wa.me/254798489594?text=Hello%20Silicon%20Oath%2C%20I%20want%20to%20register%20my%20shop%20for%20the%20counter%20poster%20and%20OTG%20kit" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
@@ -130,7 +131,7 @@
     <div class="p-controls-head">
       <div>
         <h1>Shop Countertop Poster Generator</h1>
-        <small>Customize for any Nairobi / Kenya shop, then print or save as A4 PDF to laminate on the desk.</small>
+        <small>Customize a display poster and print it in A4. This is not a shop accreditation or a phone-specific certificate.</small>
       </div>
       <div class="p-actions">
         <button id="btn-print-poster" type="button" class="p-btn">Print / Save A4 PDF</button>
@@ -141,10 +142,10 @@
     <div class="p-grid">
       <div class="p-field">
         <label for="in-shop">Shop / Dealer Name</label>
-        <input id="in-shop" type="text" value="SILICON OATH CERTIFIED DESK" maxlength="48" placeholder="e.g. JAMIA EX-UK PHONES">
+        <input id="in-shop" type="text" value="SILICON OATH INSPECTION DESK" maxlength="48" placeholder="e.g. JAMIA EX-UK PHONES">
       </div>
       <div class="p-field">
-        <label for="in-station">Authorized Station ID</label>
+        <label for="in-station">Bench reference (provided by shop)</label>
         <input id="in-station" type="text" value="NAIROBI · KENYA" maxlength="32" placeholder="e.g. SHOP_MOI_AVE_01">
       </div>
       <div class="p-field">
@@ -173,8 +174,8 @@
 
   <article id="poster-canvas" class="poster" data-theme="parchment" data-lang="both" aria-label="Printable Silicon Oath Shop Countertop Poster">
     <div class="poster-top">
-      <span>◈ SILICON OATH · ANTI-SCAM HARDWARE PROOF</span>
-      <span>APPLE iPHONE &amp; ANDROID · 100% OFFLINE</span>
+      <span>◈ SILICON OATH · SIGNED INSPECTION RECORDS</span>
+      <span>SUPPORTED iPHONE &amp; ANDROID · OFFLINE-FIRST</span>
     </div>
 
     <header class="poster-hero">
@@ -190,35 +191,35 @@
 
     <div class="poster-shopbar">
       <div>
-        <strong id="out-shop">SILICON OATH CERTIFIED DESK</strong>
-        <div class="meta">AUTHORIZED BENCH · <span id="out-station">NAIROBI · KENYA</span></div>
+        <strong id="out-shop">SILICON OATH INSPECTION DESK</strong>
+        <div class="meta">DISPLAY REFERENCE · <span id="out-station">NAIROBI · KENYA</span></div>
       </div>
       <span id="out-offer" class="poster-offer">PRE-PURCHASE CERT · KSH 250</span>
     </div>
 
     <section class="poster-checks" aria-label="What Silicon Oath verifies">
       <div class="poster-check">
-        <span>01 / APPLE iPHONE (A9–A18 PRO)</span>
-        <strong>True Battery, Panics &amp; Parts</strong>
-        <p class="en-only">Reads real battery cycles, kernel panic history, SIM/region &amp; non-genuine component signals over OTG.</p>
-        <p class="sw-only">Hupima afya halisi ya betri, kumbukumbu za hitilafu na vipuri visivyo halisi.</p>
+        <span>01 / SUPPORTED iPHONE</span>
+        <strong>Battery, panics &amp; part signals</strong>
+        <p class="en-only">Read available battery, panic and component signals over OTG. Missing readings remain unknown.</p>
+        <p class="sw-only">Husoma taarifa za betri, hitilafu na vipuri zinazopatikana. Taarifa zisizopatikana hubaki hazijulikani.</p>
       </div>
       <div class="poster-check">
         <span>02 / SAMSUNG &amp; ANDROID OEMs</span>
-        <strong>Knox 0x0 &amp; Hardware Integrity</strong>
-        <p class="en-only">Verifies factory Samsung Knox 0x0 warranty fuses, charging rails, and bootloader tamper status.</p>
-        <p class="sw-only">Huthibitisha ulinzi wa kiwanda (Knox 0x0) bila kuhatarisha simu yako.</p>
+        <strong>Factory security indicators</strong>
+        <p class="en-only">Check available Knox and bootloader indicators on supported models.</p>
+        <p class="sw-only">Hukagua viashiria vya Knox na bootloader kwenye modeli zinazotumika.</p>
       </div>
       <div class="poster-check">
-        <span>03 / ANTI-SCAM LOCK CHECK</span>
+        <span>03 / LOCK-STATE INDICATORS</span>
         <strong>M-KOPA / Watu / PayGo &amp; MDM</strong>
-        <p class="en-only">Detects hidden PayGo financing locks and corporate MDM enrollment before you hand over cash.</p>
-        <p class="sw-only">Hugundua simu zenye mikopo au kufungwa (M-KOPA / Watu / PayGo) kabla ya kulipa.</p>
+        <p class="en-only">Check available PayGo and MDM signals. Confirm financing status separately with the provider.</p>
+        <p class="sw-only">Hukagua viashiria vya PayGo na MDM. Thibitisha hali ya mkopo kwa mtoa huduma.</p>
       </div>
       <div class="poster-check">
-        <span>04 / KENYA ODPC ACT 2019 §41</span>
-        <strong>0% Customer Data Access</strong>
-        <p class="en-only">Runs in sealed RAM. Never opens or copies your photos, WhatsApp, SMS, contacts, or M-Pesa.</p>
+        <span>04 / PRIVATE BY DESIGN</span>
+        <strong>Your private files stay out of scope</strong>
+        <p class="en-only">Inspection scope excludes personal photos, messages, contacts and M-Pesa records.</p>
         <p class="sw-only">Hatufungui wala kunakili picha, WhatsApp, SMS, namba, au M-Pesa zako.</p>
       </div>
     </section>
@@ -228,12 +229,12 @@
         <img src="./verify-qr.svg" width="160" height="160" alt="QR Code to https://danielkilonzi.github.io/silicon-oath/verify.html">
       </div>
       <div class="poster-qr-copy">
-        <h3 class="en-only">Verify Any Silicon Oath Certificate in 1 Second</h3>
-        <h3 class="sw-only">Thibitisha Cheti Chochote cha Silicon Oath kwa Sekunde 1</h3>
+        <h3 class="en-only">Check the Report Before Paying</h3>
+        <h3 class="sw-only">Kagua Ripoti Kabla ya Kulipa</h3>
         <ol>
-          <li><span class="en-only">Ask the technician for your WhatsApp / QR Hardware Certificate.</span><span class="sw-only"> Omba cheti chako cha WhatsApp au QR kutoka kwa fundi.</span></li>
-          <li><span class="en-only">Scan this QR code or tap the link to confirm the green <strong>SEAL INTACT</strong> badge.</span><span class="sw-only"> Skeni QR hii uthibitishe muhuri wa kijani (<strong>SEAL INTACT</strong>).</span></li>
-          <li><span class="en-only">Tap <strong>Simulate Forgery</strong> to prove screenshots can’t fake the math.</span><span class="sw-only"> Picha zinaweza kuhaririwa; muhuri wa kidijitali hauwezi kughushiwa.</span></li>
+          <li><span class="en-only">Ask for the signed report for this exact phone.</span><span class="sw-only"> Omba ripoti iliyosainiwa ya simu hii hasa.</span></li>
+          <li><span class="en-only">Scan this poster QR to open the verifier; paste the actual certificate and check the seal.</span><span class="sw-only"> Skeni QR hii, kisha bandika cheti halisi na ukague muhuri.</span></li>
+          <li><span class="en-only">Match the report to the phone and date. A valid seal is not a guarantee of condition or title.</span><span class="sw-only"> Linganisha ripoti na simu na tarehe. Muhuri halali si dhamana ya hali au umiliki.</span></li>
         </ol>
         <span class="poster-url">danielkilonzi.github.io/silicon-oath/verify.html</span>
       </div>
@@ -242,7 +243,7 @@
     <section class="poster-cov" aria-label="The Seven Articles of the Practitioner's Covenant">
       <div class="poster-cov-title">
         <span>THE PRACTITIONER’S COVENANT · ARTICLES I–VII</span>
-        <span>BOUND TO EVERY SIGNED RECORD</span>
+        <span>DISPLAY ONLY · NOT SHOP ACCREDITATION</span>
       </div>
       <div class="poster-cov-grid">
         <div class="poster-art"><b>I</b><span>Memory Before Machinery</span></div>
@@ -255,7 +256,7 @@
       </div>
       <footer class="poster-foot">
         <p>“Leave the circuit better. Leave the person whole.”</p>
-        <small>SILICON OATH LIMITED · NAIROBI, KENYA · +254 798 489 594</small>
+        <small>SILICON OATH · KENYA · +254 798 489 594</small>
       </footer>
     </section>
   </article>
@@ -275,7 +276,7 @@
   const themeBtns = Array.from(document.querySelectorAll("[data-p-theme]"));
 
   const sync = () => {
-    outShop.textContent = (inShop.value.trim() || "SILICON OATH CERTIFIED DESK").toUpperCase();
+    outShop.textContent = (inShop.value.trim() || "SILICON OATH INSPECTION DESK").toUpperCase();
     outStation.textContent = (inStation.value.trim() || "NAIROBI · KENYA").toUpperCase();
     outOffer.textContent = inOffer.value;
   };
@@ -310,7 +311,7 @@
     const btn = e.currentTarget;
     const u = new URL(location.href);
     u.search = "";
-    u.searchParams.set("shop", inShop.value.trim() || "SILICON OATH CERTIFIED DESK");
+    u.searchParams.set("shop", inShop.value.trim() || "SILICON OATH INSPECTION DESK");
     u.searchParams.set("station", inStation.value.trim() || "NAIROBI · KENYA");
     u.searchParams.set("offer", inOffer.value);
     u.searchParams.set("lang", poster.dataset.lang);
