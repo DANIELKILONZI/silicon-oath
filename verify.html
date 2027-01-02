@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Verify any Silicon Oath 360° Hardware Certificate locally in your browser using Ed25519 &amp; Android Hardware TEE cryptography. Zero tracking, 0% customer data access.">
+<meta name="description" content="Verify the signature on a Silicon Oath inspection record in your browser. Match the record to the phone, review the readings and check what remains unknown.">
 <meta property="og:title" content="Silicon Oath | Live Cryptographic Certificate Verifier &amp; Covenant">
-<meta property="og:description" content="Scan or paste any Silicon Oath 360° Anti-Scam Certificate (SO-CERT v3) to verify authenticity, hardware DNA, battery truth, and M-KOPA/Knox status in 1 second.">
+<meta property="og:description" content="Check a signed SO-CERT v3 inspection record before you buy. A valid seal confirms record integrity, not the phone’s condition or financing status.">
 <meta property="og:image" content="https://danielkilonzi.github.io/silicon-oath/covenant-share.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23191922%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22none%22%20stroke%3D%22%23efbb88%22%2F%3E%3Cpath%20d%3D%22M32%2011%2053%2032%2032%2053%2011%2032Z%20M20%2027v13h8l4%204%204-4h8V27h-8l4%204-4-4z%20M32%2031v13%22%20fill%3D%22none%22%20stroke%3D%22%23efbb88%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fsvg%3E">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -140,10 +140,10 @@
 <main class="v-wrap">
   <header class="v-hero">
     <div>
-      <p class="v-eyebrow">Silicon Oath // Independent Cryptographic Registry</p>
-      <h1>Verify Hardware Certificate</h1>
+      <p class="v-eyebrow">Silicon Oath // Signed inspection records</p>
+      <h1>Verify the Record. Then the Phone.</h1>
       <p class="v-lead">
-        Every Silicon Oath 360° Anti-Scam Certificate (<strong>SO-CERT v3</strong>) is asymmetrically signed against our cold Ed25519 Root Authority. Verification runs <strong>100% inside your browser</strong> — zero personal data leaves your device (Kenya ODPC Act 2019 §41).
+        Paste a Silicon Oath certificate (<strong>SO-CERT v3</strong>) to check its signature against the published verification keys. The signature check runs in your browser. Registry freshness is reported separately. <strong>A valid seal verifies the record, not the condition of the handset.</strong>
       </p>
       <div class="v-pulse" data-so-registry>CHECKING LIVE FLEET REGISTRY…</div>
     </div>
@@ -159,6 +159,7 @@
       <div class="v-broken" aria-hidden="true">Seal Broken</div>
       <h2 id="result-title"></h2>
       <p id="result-sub" class="v-sub"></p>
+      <p class="v-sub"><strong>Before relying on this result:</strong> match the inspection to the exact phone and date. A valid signature cannot establish a missing physical test, ownership, lender clearance, or current condition. Check the registry status below; hold the transaction if critical evidence is missing.</p>
       <dl id="result-fields"></dl>
       <div class="v-actions">
         <button id="btn-copy-proof" type="button" class="v-btn light">Copy Proof Summary</button>
@@ -188,17 +189,17 @@
     <div>
       <span>01 / BEFORE YOU PAY M-PESA</span>
       <strong>Ask for the Silicon Oath Link</strong>
-      <p>Any verified dealer or fundi can scan the phone over OTG in 90 seconds and send you a signed QR or WhatsApp certificate.</p>
+      <p>Ask the seller for a signed inspection report from the supported handset you are buying, not a screenshot or a report from another unit.</p>
     </div>
     <div>
-      <span>02 / CHECK THE GREEN SEAL</span>
-      <strong>Confirm Knox, Battery &amp; PayGo</strong>
-      <p>Confirm the green <em>Seal Intact</em> badge, genuine hardware score, battery health, and clean M-KOPA / Watu / MDM lock status.</p>
+      <span>02 / MATCH THE PHONE</span>
+      <strong>Check the seal and findings</strong>
+      <p>Check the signature, date, unit reference and available battery, parts or lock-state readings. Missing readings are unknown. Confirm any financing or ownership questions separately with the seller and relevant provider.</p>
     </div>
     <div>
-      <span>03 / TEST TAMPER-PROOFING</span>
-      <strong>Try “Simulate Forgery”</strong>
-      <p>Tap one button to alter the score — watch the cryptographic seal shatter instantly. Screenshots can be faked; math cannot.</p>
+      <span>03 / SEE WHAT A SEAL PROVES</span>
+      <strong>Try the synthetic demo</strong>
+      <p>Open the <a href="./#verify" style="color:var(--so-gold);font-weight:700">public signature demo</a>. Change a signed finding and see verification fail. The demo is synthetic, not an inspection of a real phone.</p>
     </div>
   </section>
 
@@ -225,7 +226,7 @@
       </figure>
     </div>
 
-    <div class="so-ring" role="group" aria-label="Inspect engineering guarantee by article">
+    <div class="so-ring" role="group" aria-label="Inspect the practitioner’s commitments by article">
       <button type="button" data-seal-article="I">I</button>
       <button type="button" data-seal-article="II" class="is-active">II</button>
       <button type="button" data-seal-article="III">III</button>
@@ -236,11 +237,11 @@
     </div>
     <div class="so-spotlight" data-seal-readout aria-live="polite">
       <strong>ARTICLE II · ACCESS IS NOT PERMISSION</strong>
-      <span>Enforced via anonymous sealed Linux kernel RAM execution (memfd_create) &amp; Kenya ODPC Act 2019 §41 non-custodial hygiene.</span>
+      <span>Our diagnostic design minimizes retained data. Inspect only the authorized device signals; customer files are outside the inspection scope.</span>
     </div>
 
     <ol class="so-articles" aria-label="The seven articles of the Covenant">
-      <li id="article-1" data-article-num="I" data-article-title="MEMORY BEFORE MACHINERY" data-article-proof="Read-only diagnostic default — zero destructive writes without explicit owner consent &amp; backup.">
+      <li id="article-1" data-article-num="I" data-article-title="MEMORY BEFORE MACHINERY" data-article-proof="Read-only inspection is the default. Any destructive procedure requires separate consent and a backup plan.">
         <div class="so-art-id"><span>ARTICLE I</span><span lang="la">PRIMUM NON NOCERE</span></div>
         <h3>Memory before machinery</h3>
         <p class="so-vow">I preserve the life stored here.</p>
@@ -248,31 +249,31 @@
         <p class="so-sw" lang="sw">Hatufuti picha, namba, wala kumbukumbu zako bila idhini yako ya wazi.</p>
         <span class="so-proof-tag">READ-ONLY DEFAULT</span>
       </li>
-      <li id="article-2" data-article-num="II" data-article-title="ACCESS IS NOT PERMISSION" data-article-proof="Anonymous sealed kernel RAM execution (memfd_create) — never opens Gallery, WhatsApp, SMS, or M-Pesa (ODPC 2019 §41).">
+      <li id="article-2" data-article-num="II" data-article-title="ACCESS IS NOT PERMISSION" data-article-proof="RAM-backed diagnostic design minimizes retained data; the scope excludes browsing personal files and messages.">
         <div class="so-art-id"><span>ARTICLE II</span><span lang="la">SANCTUM MEMORIAE</span></div>
         <h3>Access is not permission</h3>
         <p class="so-vow">I inspect the fault, not a private life.</p>
         <p class="so-rule">No browsing. No copying. No disclosure.</p>
-        <p class="so-sw" lang="sw">Hatupekui jumbe, M-Pesa, wala faili zako za siri; kazi hufanyika kwa RAM pekee.</p>
-        <span class="so-proof-tag">SEALED RAM · ODPC §41</span>
+        <p class="so-sw" lang="sw">Hatupekui jumbe, M-Pesa, wala faili zako za siri. Tunapunguza data inayohifadhiwa wakati wa ukaguzi.</p>
+        <span class="so-proof-tag">RAM-BACKED DESIGN</span>
       </li>
-      <li id="article-3" data-article-num="III" data-article-title="TRUST CANNOT BE UNBLOWN" data-article-proof="Samsung Knox 0x0 invariant &amp; bootloader-unlock firewall — never trips factory security fuses.">
+      <li id="article-3" data-article-num="III" data-article-title="TRUST CANNOT BE UNBLOWN" data-article-proof="Read available factory-security indicators on supported devices. Do not change secure boot or fuse states to complete an inspection.">
         <div class="so-art-id"><span>ARTICLE III</span><span lang="la">FUSUS INVIOLATUS</span></div>
         <h3>Trust cannot be unblown</h3>
         <p class="so-vow">I respect factory fuses and secure boot.</p>
         <p class="so-rule">No irreversible change by guesswork.</p>
         <p class="so-sw" lang="sw">Hatuharibu ulinzi wa kiwanda (Knox 0x0) wala kufanya mabadiliko yasiyorudishika.</p>
-        <span class="so-proof-tag">KNOX 0x0 INVARIANT</span>
+        <span class="so-proof-tag">FACTORY SECURITY</span>
       </li>
-      <li id="article-4" data-article-num="IV" data-article-title="DIAGNOSIS BEFORE THE BLADE" data-article-proof="Ed25519 signed release manifest verifies unmodified diagnostic binaries — unknown is recorded as unknown.">
+      <li id="article-4" data-article-num="IV" data-article-title="DIAGNOSIS BEFORE THE BLADE" data-article-proof="Document the available readings and what was not tested. Unknown is recorded as unknown.">
         <div class="so-art-id"><span>ARTICLE IV</span><span lang="la">VENENUM PROHIBITUM</span></div>
         <h3>Diagnosis before the blade</h3>
         <p class="so-vow">I measure before I alter.</p>
         <p class="so-rule">Unknown is a finding, never a pass.</p>
         <p class="so-sw" lang="sw">Tunapima tatizo kwa ushahidi wa kweli kabla ya kufungua au kubadilisha kipuri.</p>
-        <span class="so-proof-tag">SIGNED MANIFEST</span>
+        <span class="so-proof-tag">UNKNOWN IS NOT A PASS</span>
       </li>
-      <li id="article-5" data-article-num="V" data-article-title="THE CRAFT MUST OUTLIVE US" data-article-proof="Transparent upfront pricing and open verification — zero hidden fees, zero captive customer lock-in.">
+      <li id="article-5" data-article-num="V" data-article-title="THE CRAFT MUST OUTLIVE US" data-article-proof="Name the cost before work begins. The customer can independently verify the signed record.">
         <div class="so-art-id"><span>ARTICLE V</span><span lang="la">LINEA MAGISTRI</span></div>
         <h3>The craft must outlive us</h3>
         <p class="so-vow">I teach the method and name the cost.</p>
@@ -280,7 +281,7 @@
         <p class="so-sw" lang="sw">Bei ni wazi mapema bila ada za siri; mteja ana uhuru kamili wa kifaa chake.</p>
         <span class="so-proof-tag">ZERO LOCK-IN</span>
       </li>
-      <li id="article-6" data-article-num="VI" data-article-title="CLEAN HANDS, CLEAR TITLE" data-article-proof="Hardware Keystore P-256 / HWID station binding plus PayGo (M-KOPA/Watu) &amp; MDM lock detection.">
+      <li id="article-6" data-article-num="VI" data-article-title="CLEAN HANDS, CLEAR TITLE" data-article-proof="Confirm lawful custody independently; inspect available lock and enrollment indicators on supported devices. They do not prove lender clearance.">
         <div class="so-art-id"><span>ARTICLE VI</span><span lang="la">MANUM PURAM</span></div>
         <h3>Clean hands, clear title</h3>
         <p class="so-vow">I establish consent and lawful custody.</p>
@@ -288,13 +289,13 @@
         <p class="so-sw" lang="sw">Tunathibitisha umiliki halali na idhini kabla ya huduma yoyote kuanza.</p>
         <span class="so-proof-tag">PAYGO &amp; CUSTODY CHECK</span>
       </li>
-      <li id="article-7" data-article-num="VII" data-article-title="LET THE RECORD SPEAK" data-article-proof="Cold Ed25519 Root Authority + Hardware TEE P-256 signatures verified 100% locally in your browser.">
+      <li id="article-7" data-article-num="VII" data-article-title="LET THE RECORD SPEAK" data-article-proof="Browser signature verification checks the signed record. A valid signature cannot establish a missing physical test.">
         <div class="so-art-id"><span>ARTICLE VII</span><span lang="la">SIGILLUM FIDEI</span></div>
         <h3>Let the record speak</h3>
         <p class="so-vow">I record what I observed and changed.</p>
         <p class="so-rule">A signature must never dress up a lie.</p>
         <p class="so-sw" lang="sw">Kila hatua inarekodiwa kwa uaminifu na kutiwa muhuri wa kidijitali.</p>
-        <span class="so-proof-tag">ED25519 + TEE P-256 SEAL</span>
+        <span class="so-proof-tag">SIGNED RECORD INTEGRITY</span>
       </li>
     </ol>
 
@@ -306,13 +307,14 @@
 
   <footer class="v-foot">
     <div>
-      <strong>Silicon Oath Limited</strong> · Nairobi &amp; Thika, Kenya<br>
-      0% Customer Data Loss · Samsung Knox 0x0 Safe · Anti-Scam Hardware Truth
+      <strong>Silicon Oath</strong> · Kenya<br>
+      Supported-device diagnostics · Verifiable records · Unknown is a finding
     </div>
     <div>
       <a href="./">← Silicon Oath Home</a> ·
       <a href="#covenant">The Covenant</a> ·
       <a href="./poster.html">Counter Poster</a> ·
+      <a href="./#pilot">Request a shop pilot</a> ·
       <a href="https://wa.me/254798489594?text=Hello%20Silicon%20Oath%2C%20I%20want%20to%20verify%20or%20certify%20a%20phone" target="_blank" rel="noopener">WhatsApp (+254 798 489 594)</a>
     </div>
   </footer>
