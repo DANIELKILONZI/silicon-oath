@@ -472,8 +472,8 @@
     dl.innerHTML = "";
 
     const revText = res.revMeta?.live
-      ? `Live Fleet Revocations checked (Epoch ${res.revMeta.epoch} • ${res.revMeta.count} revoked)`
-      : "Cryptographic signature verified locally (offline revocation check)";
+      ? `Fleet revocation registry fetched (Epoch ${res.revMeta.epoch} • ${res.revMeta.count} entries marked revoked). Check registry age before relying.`
+      : "Fleet revocation registry unavailable. Current revocations were not checked.";
     $("rev-status").textContent = revText;
 
     if (res.authentic) {
